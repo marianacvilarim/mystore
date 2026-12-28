@@ -578,3 +578,4 @@ body[data-theme=gloss] #sky,body[data-theme=gloss]:has(.tday) #sky{opacity:1;bac
 body[data-theme=gloss] #sky::before,body[data-theme=gloss] #sky::after{opacity:.2}
 @media(prefers-reduced-transparency:reduce){body[data-theme=gloss] #sky{display:none}}
 .film-controls[hidden]{display:none}
+body[data-theme=gloss] :is(.ccard,.hub) .tag{background:#ECE6FB;color:#3F2D8C}
