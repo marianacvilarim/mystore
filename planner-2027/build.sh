@@ -1,0 +1,6 @@
+#!/bin/sh
+# writes index.html with a script tag for every module that exists
+cd "$(dirname "$0")"
+{ cat head.part
+for f in core today vision wallpaper goals manifest plan glow me; do [ -f js/$f.js ] && echo "<script src=\"js/$f.js\"></script>"; done
+echo '<script>P.start();</script>'; echo '</body>'; echo '</html>'; } > index.html
