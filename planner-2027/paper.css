@@ -1,0 +1,87 @@
+/* ---- the bedside notebook: cream paper, wine ink, one raspberry ribbon ----
+   Flat on purpose. No glass, glows, blobs or gradients; photographs carry the colour. */
+html body[data-theme]{--paper:#FFFDFB;--surface:#FFFDFB;--field:#FFFFFF;--bg:#FBF7F2;--ink:#3B1628;--wine:#3B1628;--muted:#745866;--on-bg:#3B1628;--accent:#A0264F;--rasp:#A0264F;--hl:#3B1628;--line:rgba(59,22,40,.11);--tint:#F3EAE4;--on-accent:#FFF9F6;--shadow:none;--rim:none;--edge:none;--frost:none;--glass:#FFFDFB;--glass-line:rgba(59,22,40,.11);--serif:'Cormorant Garamond',Georgia,serif;color-scheme:light;background:var(--bg);color:var(--ink)}
+html body[data-theme=gloss]{--paper:#2D1622;--surface:#2D1622;--field:#351B29;--bg:#211019;--ink:#F6ECE8;--wine:#F6ECE8;--muted:#C7ACB8;--on-bg:#F6ECE8;--accent:#F09AB5;--rasp:#F09AB5;--hl:#F6ECE8;--line:rgba(246,236,232,.11);--tint:#3A2030;--on-accent:#2A0C19;--glass:#2D1622;--glass-line:rgba(246,236,232,.11);color-scheme:dark}
+html body[data-theme] #sky{display:block;background:var(--bg);opacity:1}
+html body[data-theme] #sky::before,html body[data-theme] #sky::after,html body[data-theme] #sky svg{display:none}
+
+html body[data-theme] *,html body[data-theme] *::before,html body[data-theme] *::after{-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+html body[data-theme] em{font-style:normal;color:inherit}
+html body[data-theme] h1{font-size:clamp(2.4rem,8vw,3.4rem);line-height:1.02;font-weight:500}
+html body[data-theme] h2{font-weight:500}
+html body[data-theme] .card>h2,html body[data-theme] .card>.row>h2,html body[data-theme] .ritual h2{font-size:1.55rem}
+html body[data-theme] b,html body[data-theme] .field,html body[data-theme] .nav button{font-weight:500}
+
+/* surfaces */
+html body[data-theme] :is(.card,.sheet,.premiere,.closing,.tools,.redo,.envelope,.still .panel){background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+html body[data-theme] :is(.card,.premiere,.closing,.nav)::before,html body[data-theme] :is(.card,.premiere)::after{display:none}
+html body[data-theme] .card{padding:20px}
+html body[data-theme] .card :is(h2,h3,p,label,span,summary),html body[data-theme] :is(.premiere,.closing) :is(h2,p){color:inherit}
+html body[data-theme] :is(.muted,.small.muted){color:var(--muted)}
+html body[data-theme] .premiere{border-left:3px solid var(--accent);animation:none}
+html body[data-theme] .sheet{border-radius:18px;background:var(--surface)}
+html body[data-theme] .notice{background:none;border:0;box-shadow:none;color:var(--muted);font-size:.78rem;padding:0 2px 8px;border-radius:0}
+.pane>*,#view .grid .card{animation:none}
+
+/* controls: 10px corners, one filled colour */
+html body[data-theme] :is(.btn,.chips button,.icbtn,input,select,textarea,summary){border-radius:10px}
+html body[data-theme] .btn{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:none;font-weight:500}
+html body[data-theme] .btn::after,html body[data-theme] .btn::before,html body[data-theme] :is(.gloss,.icbtn,.tell)::before,html body[data-theme] :is(.gloss,.icbtn,.tell)::after{display:none}
+html body[data-theme] .btn.soft,html body[data-theme] .chips button{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+html body[data-theme] .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html body[data-theme] :is(input:not([type=checkbox]):not([type=range]),select,textarea){background:var(--field);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+html body[data-theme] input::placeholder,html body[data-theme] textarea::placeholder{color:var(--muted)}
+html body[data-theme] .tell{background:var(--ink);color:var(--bg);border:0;border-radius:14px;box-shadow:0 8px 20px -12px rgba(30,6,18,.5)}
+html body[data-theme] .tell svg{stroke:currentColor}
+html body[data-theme] .toast{background:var(--ink);color:var(--bg);border-radius:12px}
+html body[data-theme] .toast button{color:inherit;text-decoration:underline}
+
+/* the ribbon: where you are */
+html body[data-theme] .nav{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+html body[data-theme] .nav .navpill{background:var(--tint);box-shadow:none;border:0;border-radius:10px}
+html body[data-theme] .nav button{color:var(--muted);border-radius:10px}
+html body[data-theme] .nav button[aria-current=page]{color:var(--ink)}
+html body[data-theme] .nav button[aria-current=page]:not(.brand)::after{content:"";position:absolute;top:-6px;right:14px;width:8px;height:18px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+html body[data-theme] .nav .brand{color:var(--ink);font-style:normal}
+html body[data-theme] .tabs{color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:24px;padding-bottom:0}
+html body[data-theme] .tabs button{background:none;color:var(--muted);border-radius:0;padding:0 14px;box-shadow:none}
+html body[data-theme] .tabs button[aria-selected=true]{color:var(--ink);background:none;box-shadow:inset 0 -2px 0 var(--accent)}
+html body[data-theme] .seg{background:var(--tint);border:0;border-radius:12px;box-shadow:none}
+html body[data-theme] .seg b{background:var(--paper);border-radius:9px;box-shadow:none}
+html body[data-theme] .seg button{color:var(--ink)}
+html body[data-theme] .strip button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+html body[data-theme] .strip button[aria-current]{background:var(--ink);color:var(--bg)}
+html body[data-theme] .strip button[aria-current] *{color:var(--bg)}
+
+/* titles sit left, like the top of a page */
+html body[data-theme] .tday>header,html body[data-theme] .tday .head{text-align:left}
+
+/* opening page */
+html body[data-theme] .home{min-height:0;display:block;text-align:left;max-width:920px;margin:0 auto;color:var(--ink)}
+.home header{margin-bottom:16px}.home .lede{color:var(--muted)}
+.cover{margin:0 0 20px}.cover img{display:block;width:100%;height:clamp(200px,34vh,320px);object-fit:cover;border-radius:14px}
+.cover figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:10px;color:var(--muted)}
+.cover figcaption b{font:500 1.7rem var(--serif);color:var(--ink)}
+.index{list-style:none;border-top:1px solid var(--line);margin-bottom:20px}
+.index li{border-bottom:1px solid var(--line)}
+.index button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;color:var(--ink);transition:transform .16s var(--ease)}
+.index button:active{transform:scale(.985)}
+.index .ic{width:22px;height:22px;flex:none;color:var(--accent)}
+.index span{font:500 1.35rem var(--serif);flex:1}.index small{color:var(--muted);font-size:.85rem}
+html body[data-theme] .homeacts{justify-content:flex-start}
+@media(min-width:900px){
+.home{display:grid!important;grid-template-columns:1.1fr 1fr;gap:0 40px;align-items:start}
+.home header{grid-column:1/-1}
+.cover{grid-row:2/span 2;margin:0}.cover img{height:min(520px,calc(100dvh - 240px))}
+}
+.vphoto img{max-height:360px;object-fit:cover;border-radius:14px}
+html body[data-theme] .gloss{background:var(--ink);color:var(--bg);border:0;box-shadow:none}
+html body[data-theme] .gloss :is(h2,h3,p,span,em,b){color:inherit}
+
+/* the dark page is the same notebook: flat, and the chosen item stays legible */
+html body[data-theme]:has(.tday) #sky{display:block;background:var(--bg);opacity:1}
+html body[data-theme] .nav button[aria-current=page]:not(.brand),html body[data-theme] .nav button[aria-current=page] .ic{color:var(--ink)}
+html body[data-theme] .nav .ic{color:inherit;fill:none}
+html body[data-theme] .nav button[aria-current=page] .ic{fill:none}
+html body[data-theme] .seg button[aria-selected=true],html body[data-theme] .seg button[aria-pressed=true]{color:var(--ink)}
+html body[data-theme] .careT th:first-child{background:var(--paper);color:var(--ink)}

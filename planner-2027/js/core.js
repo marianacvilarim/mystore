@@ -63,7 +63,7 @@ const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="-1 -1 34 34" aria
 const EXTRAS = ['bingo','quiet','year','quarters','review','style','money','work','medals'];
 const ex = o => Object.assign({example: true}, o);
 function defaults(name) {
-  if (name === 'settings') return {name:'Mari', word:'radiant', wordExample:true, sentence:'', theme:'gloss', look:3, waterGoal:8, readGoal:20, currency:'USD', hidden:[...EXTRAS], moneyGoal:10000, moneyGoalExample:true,
+  if (name === 'settings') return {name:'Mari', word:'radiant', wordExample:true, sentence:'', theme:'pearl', look:4, waterGoal:8, readGoal:20, currency:'USD', hidden:[...EXTRAS], moneyGoal:10000, moneyGoalExample:true,
     spirituality:'gratitude, moon', glow:'skin, hair, style, energy, confidence, a beautiful home, organized money',
     morning:[{id:'m1',text:'Water before the phone'},{id:'m2',text:'Morning skincare and SPF'},{id:'m3',text:'Ten quiet minutes'}],
     evening:[{id:'e1',text:'Evening skincare'},{id:'e2',text:'Tidy one small corner'},{id:'e3',text:'Three good things from today'}]};
@@ -423,9 +423,9 @@ P.start = async () => {
   await P.load(() => { $('#view').innerHTML = `<div class="card mt">${P.empty('heart', 'Still reaching your planner', 'Your pages are safe. This opens as soon as the connection answers.')}</div>`; });
   const st = P.get('settings');
   st.waterGoal = st.waterGoal || 8; st.readGoal = st.readGoal || 20;
-  if (st.look !== 3) {
-    if (st.look !== 2) st.theme = 'gloss';
-    st.look = 3; st.hidden = [...new Set([...st.hidden, ...EXTRAS])]; P.save('settings');
+  if (st.look === 3) { st.look = 4; st.theme = 'pearl'; P.save('settings'); }
+  if (st.look !== 4) {
+    st.theme = 'pearl'; st.look = 4; st.hidden = [...new Set([...st.hidden, ...EXTRAS])]; P.save('settings');
   }
   P.homeEntering = true; P.refresh();
   if (document.fonts) document.fonts.ready.then(() => drawNav(P.route().view));

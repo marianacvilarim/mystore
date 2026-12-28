@@ -83,8 +83,7 @@ V.today = {
     const d = today(), s = P.get('settings'), rec = P.day(d), tasks = rec.tasks || [], h = now().getHours();
     const top = tasks.filter(t => t.p).slice(0, 3), rest = tasks.filter(t => !top.includes(t)), ev = P.eventsOn(d);
     const photo = P.dailyPhoto(d), pg = photo.goalId && P.goal(photo.goalId), inbox = P.get('plan').inbox, cd = countdown();
-    const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-    const left = tasks.filter(x => !x.done).length;
+        const left = tasks.filter(x => !x.done).length;
     const panes = [
       () => `<div class="card"><h2>What matters <em>today</em></h2><ul class="list">${top.map(t => taskRow(t, d)).join('')}</ul>
         ${top.length < 3 ? `<form class="add" data-f="prio"><input name="text" id="prio-in" placeholder="Priority ${top.length + 1}" aria-label="New priority" required maxlength="200"><select name="goalId" aria-label="Goal it belongs to"><option value="">No goal</option>${P.get('goals').list.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}</div>
@@ -105,7 +104,7 @@ V.today = {
       <div class="card">${ritual('Morning <em>ritual</em>', 'morning', s.morning, rec, d)}${ritual('Evening <em>ritual</em>', 'evening', s.evening, rec, d)}</div>
       ${readCard(rec, s)}${weekCard(d, s)}`
     ];
-    return `<div class="tday"><header><h1>${greet}, <em>${esc(s.name)}</em></h1><p>${fmt(d, {weekday:'long', month:'long', day:'numeric'})}. ${cd.n} ${cd.label}.</p>
+    return `<div class="tday"><header><h1>${fmt(d, {weekday:'long', month:'long', day:'numeric'})}</h1><p>${cd.n} ${cd.label}</p>
       <p class="aff">${esc(P.affirmation(d))}</p></header>
       <div class="seg" role="group" aria-label="Parts of today"><b style="transform:translateX(${tab * 100}%)"></b>${['Focus','Day','Care'].map((n, i) => `<button data-a="todayTab" data-v="${i}" data-k="seg${i}" aria-pressed="${tab === i}">${n}</button>`).join('')}</div>
       <div class="pane">${panes[tab]()}</div></div>`;
