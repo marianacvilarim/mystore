@@ -101,7 +101,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--rasp);width:20px;heigh
 .toast.gold{background:linear-gradient(180deg,#F3DFB9,#DDBB87);color:var(--wine)}
 #saved{position:fixed;z-index:80;top:calc(8px + env(safe-area-inset-top));right:10px;font-size:.75rem;font-weight:700;background:var(--surface);color:var(--rasp);border-radius:99px;padding:3px 12px;opacity:0;transition:opacity .3s;pointer-events:none}
 #saved.on{opacity:1}
-.notice{background:var(--surface);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.9rem;border-left:4px solid var(--lilac)}
+.notice{background:var(--surface);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.9rem;border:1px solid var(--lilac)}
 .shimmer{position:fixed;inset:0;z-index:85;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(221,187,135,.7) 48%,rgba(255,255,255,.85) 52%,transparent 65%);background-size:300% 100%;animation:shim .9s ease-out forwards}
 @keyframes shim{from{background-position:120% 0}to{background-position:-40% 0;opacity:0}}
 @keyframes fade{from{opacity:0}}
@@ -206,3 +206,54 @@ body[data-theme=gloss] .nav.glass button[aria-current=page]{background:var(--sur
 .btn:hover{filter:brightness(1.07)}
 body.full .exit{animation:fadeaway .6s 3s forwards}body.full .exit:focus-visible{animation:none}
 @keyframes fadeaway{to{opacity:0}}
+
+/* ---------- glass ---------- */
+/* something for the glass to bend: lip-gloss spheres fixed behind the pages */
+body::before{background:
+ radial-gradient(circle 17vmax at 84% 14%,#FFE3EE 0,#F08DB2 42%,#D9467F 68%,rgba(217,70,127,0) 70%),
+ radial-gradient(circle 13vmax at 24% 40%,#F1ECFF 0,#B9A5EE 48%,#9C84E4 68%,rgba(156,132,228,0) 70%),
+ radial-gradient(circle 20vmax at 66% 74%,#FFF0F5 0,#F7BBD1 40%,#EF85AC 68%,rgba(239,133,172,0) 70%),
+ radial-gradient(circle 9vmax at 6% 88%,#F9D9E3 0,#C2386E 55%,#A3154A 68%,rgba(163,21,74,0) 70%),
+ radial-gradient(circle 6vmax at 48% 8%,#FFF7E9 0,#F4B9CF 55%,rgba(244,185,207,0) 70%),
+ linear-gradient(160deg,#FBF5F0,#FBE6EE 55%,#EEE7FB)}
+body[data-theme=gloss]::before{background:
+ radial-gradient(circle 17vmax at 84% 14%,#FFD3E4 0,#F08DB2 38%,#C43772 68%,rgba(196,55,114,0) 70%),
+ radial-gradient(circle 13vmax at 24% 40%,#E4DBFF 0,#9B82E0 45%,#6B4FBE 68%,rgba(107,79,190,0) 70%),
+ radial-gradient(circle 20vmax at 66% 74%,#FFC4DA 0,#E05A90 40%,#A3154A 68%,rgba(163,21,74,0) 70%),
+ radial-gradient(circle 9vmax at 6% 88%,#F9D9E3 0,#F08DB2 55%,rgba(240,141,178,0) 70%),
+ linear-gradient(160deg,#A3154A,#77123D 45%,#3A0D26)}
+body{--frost:blur(22px) saturate(180%);
+ --pane:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.46) 48%,rgba(255,240,246,.62));
+ --edge:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4)}
+body[data-theme=gloss]{--muted:#5E2C45;--pane:linear-gradient(135deg,rgba(255,250,252,.86),rgba(255,236,244,.72) 48%,rgba(255,244,248,.8))}
+.card,.notice,.tools.glass,.selbar{background:var(--pane);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow),var(--edge)}
+.notice{border-color:var(--lilac)}
+.nav.glass,body[data-theme=gloss] .tools.glass{color:var(--ink)}
+.nav.glass{background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,240,246,.62));backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);box-shadow:var(--shadow),var(--edge)}
+body[data-theme=gloss] .nav.glass{background:linear-gradient(160deg,rgba(74,18,48,.78),rgba(74,18,48,.66))}
+.tabs button{backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%)}
+.tabs button[aria-selected=true]{background:rgba(255,255,255,.88);box-shadow:var(--shadow),var(--edge)}
+.sheet{background:linear-gradient(160deg,rgba(255,252,250,.9),rgba(255,236,244,.82));backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 70px -20px rgba(48,8,30,.55),var(--edge)}
+.veil{background:rgba(48,8,30,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.toast{background:rgba(74,18,48,.82);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost)}
+.toast.gold{background:linear-gradient(180deg,rgba(243,223,185,.92),rgba(221,187,135,.88))}
+/* the small pieces inside a pane are thinner glass, without a second blur */
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea,input:not([type]){background:rgba(255,255,255,.66);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 3px rgba(74,18,48,.14)}
+.chips button,.tile,.days30 button,.dcell{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 3px 8px -5px rgba(74,18,48,.35)}
+.chips button[aria-pressed=true]{background:var(--rasp)}
+.days30 button.on{background:radial-gradient(circle at 35% 28%,#fff 0 6%,#F08DB2 32%,#A3154A 85%)}
+.days30 button.now{border-color:var(--lilac)}.dcell.sel{border-color:var(--rasp)}
+.btn.soft{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(249,200,218,.78));box-shadow:var(--edge),0 6px 14px -9px rgba(74,18,48,.45)}
+body .tools .btn.soft[aria-pressed=true]{background:var(--wine)}
+.sq{background:var(--pane);border:1px solid rgba(255,255,255,.85);box-shadow:var(--edge),0 6px 14px -9px rgba(74,18,48,.45)}
+.sq.on{background-size:500% 500%}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.notice,.sheet,.nav.glass,.tools.glass{background:var(--surface)}body[data-theme=gloss] .nav.glass{background:#4A1230}}
+@media(prefers-reduced-transparency:reduce){.card,.notice,.sheet,.tools.glass,.selbar,.tabs button{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}.tabs button{color:var(--wine)}.nav.glass{background:#FFFCFA;backdrop-filter:none}body[data-theme=gloss] .nav.glass{background:#4A1230}.toast{background:#4A1230}}
+/* Gloss: white text sits straight on the backdrop, so every sphere stays deep enough for 4.5:1 */
+body[data-theme=gloss]::before{background:
+ radial-gradient(circle 17vmax at 84% 14%,#D4447F 0,#C02E6C 45%,#A3154A 68%,rgba(163,21,74,0) 70%),
+ radial-gradient(circle 13vmax at 24% 40%,#8064C8 0,#674DB4 48%,#533A98 68%,rgba(83,58,152,0) 70%),
+ radial-gradient(circle 20vmax at 66% 74%,#CC3D79 0,#AE2059 42%,#8C1043 68%,rgba(140,16,67,0) 70%),
+ radial-gradient(circle 9vmax at 6% 88%,#D4447F 0,#A3154A 58%,rgba(163,21,74,0) 70%),
+ linear-gradient(160deg,#A3154A,#77123D 45%,#3A0D26)}
+body[data-theme=gloss] .tabs button:not([aria-selected=true]){background:rgba(74,18,48,.45)}
