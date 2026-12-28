@@ -558,7 +558,7 @@ body[data-theme=gloss] .arc text{fill:#FFF6F9!important}
 body[data-theme=gloss] .toast{background:rgba(255,246,249,.96);color:#6B153A}
 @media(prefers-reduced-transparency:reduce){body[data-theme=gloss] .card,body[data-theme=gloss] .sheet,body[data-theme=gloss] .notice{background:#8F2D55}body[data-theme=gloss] .nav{background:#6E1C40}}
 /* light objects keep dark ink on the raspberry ground */
-body[data-theme=gloss] :is(.hub,.still .panel,.bi.polaroid,.bi.note,.bi.word,.bi.affirm,.bi.quote,.bi.count,.envelope,.wall .sheet){--wine:#53263F;--ink:#53263F;--muted:#6E3F57;--accent:#9C3D62;--hl:#9C3D62;--rasp:#9C3D62;--line:rgba(83,38,63,.16);color:#53263F;color-scheme:light}
+body[data-theme=gloss] :is(.ccard,.hub,.still .panel,.bi.polaroid,.bi.note,.bi.word,.bi.affirm,.bi.quote,.bi.count,.envelope,.wall .sheet){--wine:#53263F;--ink:#53263F;--muted:#6E3F57;--accent:#9C3D62;--hl:#9C3D62;--rasp:#9C3D62;--line:rgba(83,38,63,.16);color:#53263F;color-scheme:light}
 body[data-theme=gloss] .bi:not(.photo):not(.sticker){color:#53263F;--accent:#9C3D62;--wine:#53263F;--ink:#53263F}
 body[data-theme=gloss] .careT th:first-child{background:#8C2750}
 body[data-theme=gloss] .careT .did i{background:#FFF6F9}
