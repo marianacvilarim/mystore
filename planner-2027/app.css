@@ -400,3 +400,23 @@ body.full .board .tools{display:none}
 .glyph{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .board{height:calc(100dvh - 285px);min-height:460px}
 @media(max-width:899px){.board{height:calc(100dvh - 350px);min-height:380px}}
+
+/* ---- Today, calm glass: one thing at a time ---- */
+body:has(.tday) #sky{display:none}
+body:has(.tday){background:radial-gradient(60% 45% at 85% 5%,#F4B4CC,transparent 70%),radial-gradient(70% 50% at 0 75%,#D5C8F6,transparent 70%),radial-gradient(50% 40% at 90% 95%,#F9D9E3,transparent 70%),var(--pearl);background-attachment:fixed}
+body[data-theme=gloss]:has(.tday){background:radial-gradient(60% 45% at 85% 5%,#A3154A,transparent 70%),radial-gradient(70% 50% at 0 75%,#4C2A66,transparent 70%),#4A1230;background-attachment:fixed}
+.tday{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.tday header{text-align:center;color:var(--on-bg);margin:12px 0 6px}
+.tday h1 em{color:var(--hl)}
+.tday header p{margin-top:8px}
+.tday .aff{font:italic 400 1.45rem/1.28 var(--serif)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:99px;background:rgba(255,255,255,.45);box-shadow:var(--rim)}
+.seg b{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:99px;background:#fff;box-shadow:0 6px 14px -8px rgba(74,18,48,.6)}
+.seg button{position:relative;min-height:44px;border:0;background:none;font:600 1rem var(--sans);color:var(--wine);border-radius:99px;cursor:pointer;transition:transform .14s var(--ease)}
+.seg button:active{transform:scale(.97)}
+.pane{display:flex;flex-direction:column;gap:14px}
+.pane .closing{margin-bottom:0}
+.vphoto{position:relative;height:200px;border-radius:34px;overflow:hidden;box-shadow:var(--shadow)}
+.vphoto img{width:100%;height:100%;object-fit:cover}
+.vphoto .btn{position:absolute;left:14px;bottom:14px}
+@media(prefers-reduced-transparency:reduce){.seg{background:#FFFBF9}}
