@@ -630,3 +630,5 @@ body[data-theme=pearl] .tabs button[aria-selected=true]{background:#fff;box-shad
 .pane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .pane>.strip,.pane>.closing,.pane>.vphoto{grid-column:1/-1}
 }
+
+@media(prefers-reduced-transparency:reduce){*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body[data-theme=gloss] .card,body[data-theme=gloss] .notice{background:#691A40}body[data-theme=gloss] .nav{background:#3E1028}}

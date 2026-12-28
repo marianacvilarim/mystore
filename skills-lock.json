@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "taste-skill": {
+      "computedHash": "22fac70b78038cb9db0e74f8a14f9bc4d520fd3c6ecb8856f2935e0696e2f426",
+      "source": "craftwork.design",
+      "sourceType": "well-known",
+      "sourceUrl": "https://craftwork.design/skills/taste-skill",
+      "wellKnownDigest": "sha256:b84af154e31b10906401410b1963b9e4976e76d3b63992de1e7bbadc2d5249d6"
+    }
+  },
+  "version": 2
+}
