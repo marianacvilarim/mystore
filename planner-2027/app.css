@@ -451,3 +451,26 @@ body[data-theme=gloss] .nav [aria-current] .ic,body[data-theme=gloss] .nav .on .
 .folder{filter:saturate(.62) brightness(1.06)}
 .closing{background:linear-gradient(150deg,rgba(134,78,104,.92),rgba(116,62,90,.86))}
 @media(prefers-reduced-transparency:reduce){.nav{background:#FFFBF9}body[data-theme=gloss] .nav{background:#53263F}}
+/* ---- glass you can see through: colour behind, clear panes in front ---- */
+:root{--frost:blur(18px) saturate(175%);--rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -12px 24px -20px rgba(255,255,255,.9)}
+body #sky,body:has(.tday) #sky{display:block;background:none}
+body #sky svg{display:none}
+#sky::before,#sky::after,body[data-theme=gloss] #sky::after{content:"";display:block;position:absolute;inset:-12vmax;animation:float 26s ease-in-out infinite alternate}
+#sky::before{background:radial-gradient(circle 21vmax at 24% 30%,rgba(236,150,180,.85) 0 62%,transparent 100%),radial-gradient(circle 17vmax at 78% 68%,rgba(178,160,232,.8) 0 62%,transparent 100%)}
+#sky::after{background:radial-gradient(circle 12vmax at 72% 24%,rgba(240,188,160,.75) 0 60%,transparent 100%),radial-gradient(circle 10vmax at 30% 76%,rgba(206,104,146,.55) 0 60%,transparent 100%);animation-duration:34s;animation-direction:alternate-reverse}
+body[data-theme=gloss] #sky{opacity:.6}
+@keyframes float{to{transform:translate3d(5vmax,-4vmax,0) scale(1.08)}}
+.card,.sheet,.seg,.still .panel{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.card{background:linear-gradient(155deg,rgba(255,255,255,.56),rgba(255,255,255,.3) 48%,rgba(255,244,248,.46));box-shadow:var(--rim),var(--shadow);border-color:rgba(255,255,255,.5)}
+body[data-theme=gloss] .card{background:linear-gradient(155deg,rgba(255,250,252,.76),rgba(255,236,243,.62) 48%,rgba(250,224,233,.7))}
+.seg{background:rgba(255,255,255,.34)}
+.nav{background:linear-gradient(170deg,rgba(255,255,255,.66),rgba(255,255,255,.44) 55%,rgba(253,237,242,.6))}
+.sheet{background:linear-gradient(170deg,rgba(255,253,253,.76),rgba(255,242,246,.64))}
+.tools,.redo{background:rgba(255,255,255,.4)}
+.btn.soft,.chips button[aria-pressed=false]{background:rgba(255,255,255,.5)}
+.card input,.card textarea,.card select{background:rgba(255,255,255,.72)}
+.sq:not(.on),.dcell,.days30 button:not(.on){background-color:rgba(255,255,255,.44)}
+.notice{background:rgba(255,255,255,.42)}
+body.calm #sky::before,body.calm #sky::after{animation:none}
+@media(prefers-reduced-motion:reduce){#sky::before,#sky::after{animation:none!important}}
+@media(prefers-reduced-transparency:reduce){body #sky{display:none}.card,.sheet,.nav,.seg,.tools,.redo{background:#FFFBF9}body[data-theme=gloss] .nav{background:#53263F}}
