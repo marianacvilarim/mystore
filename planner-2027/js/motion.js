@@ -1,6 +1,6 @@
 'use strict';
 /* ---- motion engine: WAAPI, interruptible, calm mode aware ---- */
-const EASE = 'cubic-bezier(.22,1,.36,1)', SPRING = 'cubic-bezier(.34,1.22,.64,1)';
+const EASE = 'cubic-bezier(.23,1,.32,1)', SPRING = 'cubic-bezier(.34,1.22,.64,1)';
 P.calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !!P.get('settings').reduce;
 P.anim = (el, frames, o = {}) => {
   if (!el || !el.animate) return null;
@@ -12,6 +12,9 @@ P.stagger = (els, frames, o = {}, step = 40) => {
   const gap = Math.min(step, 600 / Math.max(1, els.length));
   els.forEach((el, i) => P.anim(el, frames || [{opacity:0, transform:'translateY(16px)'}, {opacity:1, transform:'none'}], Object.assign({}, o, {delay:(o.delay || 0) + i * gap})));
 };
+/* keyboard navigation does not animate */
+document.addEventListener('keydown', () => { P.byKey = true; }, true);
+document.addEventListener('pointerdown', () => { P.byKey = false; }, true);
 /* any tap jumps every running animation to its end state */
 P.finishAll = () => (document.getAnimations ? document.getAnimations() : []).forEach(a => { try { if (a.effect && a.effect.getComputedTiming().endTime !== Infinity) a.finish(); } catch (e) {} });
 document.addEventListener('pointerdown', P.finishAll, true);
@@ -64,6 +67,7 @@ P.confetti = (x, y, n = 12) => {
 
 /* what happens when a screen is entered (not on every re-render) */
 P.enter = root => {
-  P.anim(root, [{opacity:0, filter:'blur(10px)'}, {opacity:1, filter:'blur(0px)'}], {duration:300, fill:'none'});
+  if (P.byKey) return;
+  P.anim(root, [{opacity:0, filter:'blur(3px)'}, {opacity:1, filter:'blur(0px)'}], {duration:300, fill:'none'});
   P.stagger($$('.head, .tools, .tabs, .hero, .card, .folder, .dcell, .tile, .envelope, .sq', root).slice(0, 40), null, {duration:280});
 };
