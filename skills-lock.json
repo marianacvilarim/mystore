@@ -1,5 +1,12 @@
 {
   "skills": {
+    "improve-ui": {
+      "computedHash": "148f59697a6ea7fa68e2210fa44056f588067ed985fcf0cf90ddfb9018a48f0a",
+      "source": "craftwork.design",
+      "sourceType": "well-known",
+      "sourceUrl": "https://craftwork.design/skills/improve-ui",
+      "wellKnownDigest": "sha256:7a40d47c5eb50a45c920907decd18bff6777f413e175189adebaf04bdb35c3f8"
+    },
     "taste-skill": {
       "computedHash": "22fac70b78038cb9db0e74f8a14f9bc4d520fd3c6ecb8856f2935e0696e2f426",
       "source": "craftwork.design",
