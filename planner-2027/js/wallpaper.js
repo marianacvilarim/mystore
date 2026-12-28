@@ -9,11 +9,11 @@ P.loadImage = async id => {
     catch (e) { const i = new Image(); i.src = P.photoURL(id); await i.decode(); return i; }
   } catch (e) { return null; }
 };
-P.fonts = () => Promise.race([Promise.all(['400 40px "Instrument Serif"','italic 400 40px "Instrument Serif"','600 30px Figtree','500 30px Caveat','900 80px Doto'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+P.fonts = () => Promise.race([Promise.all(['400 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','500 30px Jost','500 30px Caveat','500 80px "Cormorant Garamond"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 
 const rr = (x, px, py, w, h, r) => { x.beginPath(); x.roundRect(px, py, w, h, r); };
 function cover(x, img, dx, dy, w, h) {
-  if (!img) { x.fillStyle = '#F08DB2'; x.fillRect(dx, dy, w, h); return; }
+  if (!img) { x.fillStyle = '#E6AEC2'; x.fillRect(dx, dy, w, h); return; }
   const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k;
   x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, dx, dy, w, h);
 }
@@ -35,11 +35,11 @@ function drawItem(x, it, w, img) {
   x.shadowColor = 'rgba(48,8,30,.35)'; x.shadowBlur = w * .06; x.shadowOffsetY = w * .03;
   const off = () => { x.shadowColor = 'transparent'; };
   if (it.type === 'photo' || it.type === 'art') { const b = w * .025; x.fillStyle = '#FFFCFA'; rr(x, L, T0, w, h, w * .04); x.fill(); off(); x.save(); rr(x, L + b, T0 + b, w - 2 * b, h - 2 * b, w * .02); x.clip(); cover(x, img, L + b, T0 + b, w - 2 * b, h - 2 * b); x.restore(); }
-  else if (it.type === 'polaroid') { const b = w * .05; x.fillStyle = '#FFFCFA'; x.fillRect(L, T0, w, h); off(); cover(x, img, L + b, T0 + b, w - 2 * b, w - 2 * b); x.fillStyle = '#4A1230'; fitText(x, it.text || '', 0, T0 + w - b + (h - w + b) / 2, w - 2 * b, h - w, w * .11, '500 #px Caveat'); }
-  else if (it.type === 'note') { x.fillStyle = '#F8D0DF'; x.fillRect(L, T0, w, h); off(); x.fillStyle = 'rgba(255,255,255,.65)'; x.fillRect(-w * .18, T0 - h * .04, w * .36, h * .1); x.fillStyle = '#4A1230'; fitText(x, it.text, 0, 0, w * .8, h * .75, w * .16, '500 #px Caveat'); }
-  else if (it.type === 'phrase') { x.fillStyle = '#4A1230'; rr(x, L, T0, w, h, h / 2); x.fill(); off(); x.fillStyle = '#fff'; fitText(x, it.text, 0, h * .04, w * .84, h * .82, h * .55, 'italic 400 #px "Instrument Serif"'); }
-  else if (it.type === 'frame') { x.strokeStyle = '#F08DB2'; x.lineWidth = w * .07; rr(x, L + w * .035, T0 + w * .035, w * .93, h - w * .07, w * .05); x.stroke(); off(); }
-  else if (it.type === 'sticker') { x.save(); x.translate(L, T0); x.scale(w / 32, w / 32); const g = x.createLinearGradient(4, 2, 24, 30); g.addColorStop(0, '#FFC1D8'); g.addColorStop(.45, '#F06A9C'); g.addColorStop(1, '#A3154A'); x.fillStyle = g; x.fill(new Path2D(PATHS[it.icon || 'heart']), 'evenodd'); off(); x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.ellipse(11, 9.5, 4.2, 2, -.56, 0, 7); x.fill(); x.restore(); }
+  else if (it.type === 'polaroid') { const b = w * .05; x.fillStyle = '#FFFCFA'; x.fillRect(L, T0, w, h); off(); cover(x, img, L + b, T0 + b, w - 2 * b, w - 2 * b); x.fillStyle = '#53263F'; fitText(x, it.text || '', 0, T0 + w - b + (h - w + b) / 2, w - 2 * b, h - w, w * .11, '500 #px Caveat'); }
+  else if (it.type === 'note') { x.fillStyle = '#F8D0DF'; x.fillRect(L, T0, w, h); off(); x.fillStyle = 'rgba(255,255,255,.65)'; x.fillRect(-w * .18, T0 - h * .04, w * .36, h * .1); x.fillStyle = '#53263F'; fitText(x, it.text, 0, 0, w * .8, h * .75, w * .16, '500 #px Caveat'); }
+  else if (it.type === 'phrase') { x.fillStyle = '#53263F'; rr(x, L, T0, w, h, h / 2); x.fill(); off(); x.fillStyle = '#fff'; fitText(x, it.text, 0, h * .04, w * .84, h * .82, h * .55, 'italic 400 #px "Cormorant Garamond"'); }
+  else if (it.type === 'frame') { x.strokeStyle = '#E6AEC2'; x.lineWidth = w * .07; rr(x, L + w * .035, T0 + w * .035, w * .93, h - w * .07, w * .05); x.stroke(); off(); }
+  else if (it.type === 'sticker') { x.save(); x.translate(L, T0); x.scale(w / 32, w / 32); const g = x.createLinearGradient(4, 2, 24, 30); g.addColorStop(0, '#F6D3DF'); g.addColorStop(.45, '#D88AA6'); g.addColorStop(1, '#9C3D62'); x.fillStyle = g; x.fill(new Path2D(PATHS[it.icon || 'heart']), 'evenodd'); off(); x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.ellipse(11, 9.5, 4.2, 2, -.56, 0, 7); x.fill(); x.restore(); }
   off();
 }
 
@@ -50,17 +50,17 @@ P.wallpaper = async (canvas, o) => {
   const imgs = {};
   await Promise.all([P.fonts(), ...items.filter(i => i.src).map(async i => { imgs[i.id] = await P.loadImage(i.src); })]);
   canvas.width = W; canvas.height = H;
-  const g = x.createLinearGradient(0, 0, W * .6, H); (gloss ? ['#A3154A','#77123D','#4A1230'] : ['#F9D9E3','#FBF5F0','#E5DBF8']).forEach((c, i) => g.addColorStop(i / 2, c)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const g = x.createLinearGradient(0, 0, W * .6, H); (gloss ? ['#9C3D62','#753552','#53263F'] : ['#F7E4EA','#FBF7F6','#E5DBF8']).forEach((c, i) => g.addColorStop(i / 2, c)); x.fillStyle = g; x.fillRect(0, 0, W, H);
   const pos = P.layout(items, W, H, o.seed, top), unit = Math.sqrt(W * H);
   for (const it of [...items].sort((a, b) => pos[a.id].z - pos[b.id].z)) {
     const p = pos[it.id]; x.save(); x.translate(p.x * W, p.y * H); x.rotate(p.r * Math.PI / 180); drawItem(x, it, p.w * unit, imgs[it.id]); x.restore();
   }
   const cw = Math.min(W * .72, H * .55), ch = cw * .6, cy = H * (top + (1 - top) / 2);
   x.save(); x.translate(W / 2, cy); x.rotate(-.052); x.shadowColor = 'rgba(48,8,30,.45)'; x.shadowBlur = cw * .08; x.shadowOffsetY = cw * .03;
-  x.fillStyle = 'rgba(74,18,48,.86)'; rr(x, -cw / 2, -ch / 2, cw, ch, cw * .08); x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = cw * .004; x.stroke();
-  x.fillStyle = '#fff'; fitText(x, '2027 is', 0, -ch * .3, cw * .9, ch * .2, ch * .18, '400 #px "Instrument Serif"');
-  x.fillStyle = '#F9D9E3'; fitText(x, s.word, 0, -ch * .08, cw * .9, ch * .26, ch * .25, 'italic 400 #px "Instrument Serif"');
-  const cd = countdown(); x.fillStyle = '#fff'; fitText(x, String(cd.n), 0, ch * .18, cw * .8, ch * .24, ch * .22, '900 #px Doto'); fitText(x, cd.label, 0, ch * .37, cw * .85, ch * .12, ch * .08, '600 #px Figtree');
+  x.fillStyle = 'rgba(83,38,63,.86)'; rr(x, -cw / 2, -ch / 2, cw, ch, cw * .08); x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = cw * .004; x.stroke();
+  x.fillStyle = '#fff'; fitText(x, '2027 is', 0, -ch * .3, cw * .9, ch * .2, ch * .18, '400 #px "Cormorant Garamond"');
+  x.fillStyle = '#F7E4EA'; fitText(x, s.word, 0, -ch * .08, cw * .9, ch * .26, ch * .25, 'italic 400 #px "Cormorant Garamond"');
+  const cd = countdown(); x.fillStyle = '#fff'; fitText(x, String(cd.n), 0, ch * .18, cw * .8, ch * .24, ch * .22, '500 #px "Cormorant Garamond"'); fitText(x, cd.label, 0, ch * .37, cw * .85, ch * .12, ch * .08, '500 #px Jost');
   x.restore();
 };
 

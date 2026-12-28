@@ -92,8 +92,8 @@ A.bought = el => { byId(G().wishlist, el.dataset.id).bought = today(); gsave(); 
 
 /* ---- money ---- */
 const jarSVG = (p, id) => { const h = clamp(p, 0, 1) * 84; return `<svg class="jar" viewBox="0 0 96 120" aria-hidden="true"><defs><clipPath id="j${id}"><path d="M22 22h52v8q14 6 14 22v48q0 16-16 16H24Q8 116 8 100V52q0-16 14-22Z"/></clipPath></defs>
-  <g clip-path="url(#j${id})"><rect width="96" height="120" fill="#F9D9E3" opacity=".5"/><rect class="f" x="0" y="${116 - h}" width="96" height="${h + 4}" fill="url(#gl)"/></g>
-  <path d="M22 22h52v8q14 6 14 22v48q0 16-16 16H24Q8 116 8 100V52q0-16 14-22Z" fill="none" stroke="#A3154A" stroke-width="2.5"/><rect x="18" y="8" width="60" height="14" rx="5" fill="#4A1230"/><path d="M18 56v40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`; };
+  <g clip-path="url(#j${id})"><rect width="96" height="120" fill="#F7E4EA" opacity=".5"/><rect class="f" x="0" y="${116 - h}" width="96" height="${h + 4}" fill="url(#gl)"/></g>
+  <path d="M22 22h52v8q14 6 14 22v48q0 16-16 16H24Q8 116 8 100V52q0-16 14-22Z" fill="none" stroke="#9C3D62" stroke-width="2.5"/><rect x="18" y="8" width="60" height="14" rx="5" fill="#53263F"/><path d="M18 56v40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`; };
 function moneyView() {
   const g = G(), s = P.get('settings'), month = today().slice(0, 7), list = g.entries.filter(e => e.date.startsWith(month));
   const sum = type => list.filter(e => e.type === type).reduce((n, e) => n + e.amount, 0), saved = g.jars.reduce((n, j) => n + j.saved, 0);

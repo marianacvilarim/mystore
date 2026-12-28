@@ -150,19 +150,19 @@ A.openDay = el => { selected = el.dataset.date; P.modal(() => dayPanel(selected)
 function yearView() {
   const q = P.get('plan').quarters, cd = countdown(), goals = P.get('goals').list;
   const pt = (r, a) => [250 + r * Math.cos(a), 250 + r * Math.sin(a)];
-  const fills = ['#F08DB2','#C8447A','#A3154A','#6B1B47'];
+  const fills = ['#E6AEC2','#C8447A','#9C3D62','#68384F'];
   const wedges = MONTHS.map((m, i) => {
     const a0 = (i * 30 - 90 + .8) * Math.PI / 180, a1 = ((i + 1) * 30 - 90 - .8) * Math.PI / 180, mid = (a0 + a1) / 2;
     const [x1, y1] = pt(240, a0), [x2, y2] = pt(240, a1), [x3, y3] = pt(112, a1), [x4, y4] = pt(112, a0), [tx, ty] = pt(178, mid);
     const due = goals.filter(g => g.deadline && g.deadline.startsWith(`2027-${pad(i + 1)}`)).length;
     return `<g role="button" tabindex="0" data-a="openMonth" data-m="${i + 1}" data-k="m${i}" aria-label="${m} 2027, ${due} goal deadlines"><path d="M${x1} ${y1}A240 240 0 0 1 ${x2} ${y2}L${x3} ${y3}A112 112 0 0 0 ${x4} ${y4}Z" fill="${fills[Math.floor(i / 3)]}"/>
       <text x="${tx}" y="${ty}" text-anchor="middle" style="font:700 19px var(--sans);fill:${i < 3 ? '#2F0A1F' : '#fff'};pointer-events:none">${m.slice(0, 3)}</text>
-      ${due ? `<circle cx="${tx}" cy="${ty + 17}" r="6" fill="#B9A5EE" stroke="#fff" stroke-width="2"/>` : ''}</g>`;
+      ${due ? `<circle cx="${tx}" cy="${ty + 17}" r="6" fill="#C9BEE9" stroke="#fff" stroke-width="2"/>` : ''}</g>`;
   }).join('');
   return `<div class="head"><h1>My <em>2027</em></h1><p>January 1 is a ${fmt('2027-01-01', {weekday:'long'})}. Tap a month to open it.</p></div>
-    <div class="card"><svg class="wheel" viewBox="0 0 500 500" role="group" aria-label="Year wheel">${wedges}<circle cx="250" cy="250" r="100" fill="#FBF5F0"/>
-      <text x="250" y="255" text-anchor="middle" style="font:900 56px var(--dot);fill:#4A1230">${cd.n}</text><text x="250" y="284" text-anchor="middle" style="font:600 13px var(--sans);fill:#7A4A63">${cd.label}</text>
-      <text x="250" y="196" text-anchor="middle" style="font:italic 30px var(--serif);fill:#A3154A">${esc(P.get('settings').word)}</text></svg></div>
+    <div class="card"><svg class="wheel" viewBox="0 0 500 500" role="group" aria-label="Year wheel">${wedges}<circle cx="250" cy="250" r="100" fill="#FBF7F6"/>
+      <text x="250" y="255" text-anchor="middle" style="font:500 72px var(--dot);fill:#53263F">${cd.n}</text><text x="250" y="284" text-anchor="middle" style="font:600 13px var(--sans);fill:#7A4A63">${cd.label}</text>
+      <text x="250" y="196" text-anchor="middle" style="font:italic 30px var(--serif);fill:#9C3D62">${esc(P.get('settings').word)}</text></svg></div>
     <div class="grid g2 mt">${[1,2,3,4].map(n => `<div class="card"><h3>Quarter ${n}${q['Q' + n] && q['Q' + n].theme ? ': <em>' + esc(q['Q' + n].theme) + '</em>' : ''}</h3>
       <ul class="list">${goals.filter(g => g.deadline && g.deadline.startsWith('2027') && Math.ceil(+g.deadline.slice(5, 7) / 3) === n).map(g => `<li class="item"><span class="txt">${esc(g.title)}</span><span class="tag">${short(g.deadline)}</span></li>`).join('') || '<li class="item muted">No deadlines here yet.</li>'}</ul></div>`).join('')}</div>`;
 }

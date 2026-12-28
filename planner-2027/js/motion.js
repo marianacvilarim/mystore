@@ -56,7 +56,7 @@ P.fly = (fromEl, text) => {
 /* a few paper pieces */
 P.confetti = (x, y, n = 12) => {
   if (P.calm()) return;
-  const cols = ['#F08DB2','#A3154A','#F9D9E3','#B9A5EE','#DDBB87'];
+  const cols = ['#E6AEC2','#9C3D62','#F7E4EA','#C9BEE9','#D6C19C'];
   for (let i = 0; i < n; i++) {
     const b = document.createElement('i'); b.className = 'bit'; b.style.background = cols[i % cols.length]; document.body.append(b);
     const a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 70;

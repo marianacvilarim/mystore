@@ -8,7 +8,7 @@ const SLICES = [
   ['goals','Goals','star','vision-goals', () => { const g = P.get('goals').list; return g.length ? Math.round(g.reduce((n, x) => n + P.progress(x), 0) / g.length * 100) + '%' : 'dream one'; }],
   ['todo','To-do','heart','plan-month', () => { const n = Object.entries(P.days()).filter(([d]) => d >= today()).reduce((t, [, r]) => t + (r.tasks || []).filter(x => !x.done).length, 0) + P.get('plan').inbox.length; return n ? n + ' open' : 'clear'; }]
 ];
-const FILLS = [['#FFE3EE','#F9C4D9','#4A1230'], ['#F8A8C6','#E5729F','#2F0A1F'], ['#C9285F','#8E0F40','#fff'], ['#FBEFE6','#F4D5DD','#4A1230'], ['#CDBDF5','#A68FE6','#2A1250'], ['#7A1B48','#4A1230','#fff']];
+const FILLS = [['#FFF0F4','#F6D5E0','#53263F'], ['#F8DCE5','#EDBFCF','#53263F'], ['#EBCBD8','#D9A2B8','#3D1A2E'], ['#FFF8F3','#F5E3E1','#53263F'], ['#EEE9FA','#D5CBEF','#3F2A55'], ['#F5E9E0','#E5CFC2','#4A2A32']];
 
 function dial() {
   const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(300 + r * Math.cos(a)).toFixed(1)} ${(300 + r * Math.sin(a)).toFixed(1)}`; };
@@ -20,10 +20,10 @@ function dial() {
     const [tx, ty] = pt(206, mid).split(' ').map(Number), ink = FILLS[i][2];
     return `<g class="slice" role="button" tabindex="0" data-a="slice" data-i="${i}" data-k="slice-${id}" aria-label="${name}: ${st}"><g class="face">
       <path class="edge" d="${path}" fill="url(#sl${i})" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/>
-      <path d="M${pt(284, a0 + 3)}A284 284 0 0 1 ${pt(284, a1 - 3)}L${pt(246, a1 - 8)}A246 246 0 0 0 ${pt(246, a0 + 8)}Z" fill="url(#shine)" opacity="${i === 2 || i === 5 ? .3 : .55}" style="pointer-events:none"/>
-      <g transform="translate(${tx - 23} ${ty - 56}) scale(1.45)" style="pointer-events:none"><path d="${PATHS[ic]}" fill="url(#gl)" stroke="#fff" stroke-width=".35" fill-rule="evenodd"/><ellipse cx="11" cy="9.5" rx="4" ry="2" transform="rotate(-32 11 9.5)" fill="#fff" opacity=".6"/></g>
-      <text x="${tx}" y="${ty + 21}" style="font:italic 400 35px var(--serif);fill:${ink}">${name}</text>
-      <text x="${tx}" y="${ty + 47}" style="font:700 19px var(--sans);fill:${ink}">${esc(st)}</text></g></g>`;
+      <path d="M${pt(284, a0 + 3)}A284 284 0 0 1 ${pt(284, a1 - 3)}L${pt(246, a1 - 8)}A246 246 0 0 0 ${pt(246, a0 + 8)}Z" fill="url(#shine)" opacity=".5" style="pointer-events:none"/>
+      <g transform="translate(${tx - 23} ${ty - 56}) scale(1.45)" style="pointer-events:none"><path d="${PATHS[ic]}" fill="rgba(255,255,255,.45)" stroke="#8A4764" stroke-width=".9" fill-rule="evenodd"/></g>
+      <text x="${tx}" y="${ty + 21}" style="font:italic 500 40px var(--serif);fill:${ink}">${name}</text>
+      <text x="${tx}" y="${ty + 47}" style="font:400 19px var(--sans);fill:${ink}">${esc(st)}</text></g></g>`;
   }).join('')}</svg>`;
 }
 

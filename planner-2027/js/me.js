@@ -40,9 +40,9 @@ function wheelSVG(score, prev, act) {
   const pt = (i, v) => { const a = (i * 45 - 90) * Math.PI / 180; return [250 + v * Math.cos(a), 230 + v * Math.sin(a)]; };
   const petal = (i, v) => { const r = v * 16, [x1, y1] = pt(i - .42, r), [x2, y2] = pt(i + .42, r); return `M250 230L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z`; };
   return `<svg class="wheel" viewBox="0 0 500 470" role="img" aria-label="Life wheel: ${AREAS.map(a => a.name + ' ' + (score[a.id] || 0)).join(', ')}">
-    ${[2,4,6,8,10].map(v => `<circle cx="250" cy="230" r="${v * 16}" fill="none" stroke="#4A1230" stroke-opacity=".12"/>`).join('')}
-    ${AREAS.map((a, i) => (score[a.id] ? `<path d="${petal(i, score[a.id])}" fill="${a.color}" opacity=".85"/>` : '') + (prev[a.id] ? `<path d="${petal(i, prev[a.id])}" fill="none" stroke="#4A1230" stroke-width="2" stroke-dasharray="5 4"/>` : '')).join('')}
-    ${AREAS.map((a, i) => { const [x, y] = pt(i, 190); return `<text x="${x}" y="${y}" text-anchor="middle" style="font:700 15px var(--sans);fill:#4A1230">${a.name}</text><text x="${x}" y="${y + 18}" text-anchor="middle" style="font:900 15px var(--dot);fill:#A3154A">${act[a.id] ? '+' + act[a.id] + ' done' : ''}</text>`; }).join('')}</svg>`;
+    ${[2,4,6,8,10].map(v => `<circle cx="250" cy="230" r="${v * 16}" fill="none" stroke="#53263F" stroke-opacity=".12"/>`).join('')}
+    ${AREAS.map((a, i) => (score[a.id] ? `<path d="${petal(i, score[a.id])}" fill="${a.color}" opacity=".85"/>` : '') + (prev[a.id] ? `<path d="${petal(i, prev[a.id])}" fill="none" stroke="#53263F" stroke-width="2" stroke-dasharray="5 4"/>` : '')).join('')}
+    ${AREAS.map((a, i) => { const [x, y] = pt(i, 190); return `<text x="${x}" y="${y}" text-anchor="middle" style="font:700 15px var(--sans);fill:#53263F">${a.name}</text><text x="${x}" y="${y + 18}" text-anchor="middle" style="font:900 15px var(--dot);fill:#9C3D62">${act[a.id] ? '+' + act[a.id] + ' done' : ''}</text>`; }).join('')}</svg>`;
 }
 function wheelView() {
   const m = wMonth || thisMonth(), w = ME().wheel, score = w[m] || {}, prev = w[shiftMonth(m, -1)] || {};
@@ -74,15 +74,15 @@ function recapData(m) {
 }
 async function drawRecap(c, m) {
   await P.fonts(); c.width = 1080; c.height = 1350;
-  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 600, 1350); g.addColorStop(0, '#A3154A'); g.addColorStop(1, '#4A1230'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-  const q = x.createRadialGradient(900, 80, 0, 900, 80, 700); q.addColorStop(0, 'rgba(240,141,178,.65)'); q.addColorStop(1, 'rgba(240,141,178,0)'); x.fillStyle = q; x.fillRect(0, 0, 1080, 1350);
-  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '400 120px "Instrument Serif"'; x.fillText(MONTHS[+m.slice(5) - 1], 540, 180);
-  x.fillStyle = '#F9D9E3'; x.font = 'italic 400 60px "Instrument Serif"'; x.fillText(P.get('settings').name + ', ' + m.slice(0, 4), 540, 260);
+  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 600, 1350); g.addColorStop(0, '#9C3D62'); g.addColorStop(1, '#53263F'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  const q = x.createRadialGradient(900, 80, 0, 900, 80, 700); q.addColorStop(0, 'rgba(230,174,194,.65)'); q.addColorStop(1, 'rgba(230,174,194,0)'); x.fillStyle = q; x.fillRect(0, 0, 1080, 1350);
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '400 120px "Cormorant Garamond"'; x.fillText(MONTHS[+m.slice(5) - 1], 540, 180);
+  x.fillStyle = '#F7E4EA'; x.font = 'italic 400 60px "Cormorant Garamond"'; x.fillText(P.get('settings').name + ', ' + m.slice(0, 4), 540, 260);
   recapData(m).forEach(([label, v], i) => { const px = 90 + (i % 2) * 460, py = 330 + Math.floor(i / 2) * 220;
     x.fillStyle = 'rgba(251,245,240,.96)'; x.beginPath(); x.roundRect(px, py, 440, 195, 36); x.fill();
-    x.fillStyle = '#4A1230'; x.font = '900 92px Doto'; x.fillText(String(v), px + 220, py + 110, 400); x.fillStyle = '#7A4A63'; x.font = '600 30px Figtree'; x.fillText(label, px + 220, py + 162); });
+    x.fillStyle = '#53263F'; x.font = '500 92px "Cormorant Garamond"'; x.fillText(String(v), px + 220, py + 110, 400); x.fillStyle = '#7A4A63'; x.font = '500 30px Jost'; x.fillText(label, px + 220, py + 162); });
   const medals = Object.values(ME().medals).filter(d => d.startsWith(m)).length;
-  x.fillStyle = '#DDBB87'; x.font = 'italic 400 52px "Instrument Serif"'; x.fillText(medals ? medals + (medals === 1 ? ' medal' : ' medals') + ' earned this month' : 'Every small day counts', 540, 1280);
+  x.fillStyle = '#D6C19C'; x.font = 'italic 400 52px "Cormorant Garamond"'; x.fillText(medals ? medals + (medals === 1 ? ' medal' : ' medals') + ' earned this month' : 'Every small day counts', 540, 1280);
 }
 function recapView() {
   const m = rMonth || thisMonth();
@@ -141,7 +141,7 @@ function settingsView() {
       <label class="field">Money goal for the year<input type="number" min="0" data-c="set" data-key="moneyGoal" id="set-mg" value="${s.moneyGoal}"></label>
       <label class="field">Currency<select data-c="set" data-key="currency" id="set-cur">${['USD','EUR','BRL','GBP','CAD','AUD','CHF','JPY','MXN','INR'].map(c => `<option${c === s.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></label></div>
     <div class="stack"><div class="card"><h2>Theme</h2><div class="chips">${[['pearl','Pearl'],['gloss','Gloss']].map(([k, n]) => `<button data-a="theme" data-v="${k}" data-k="th-${k}" aria-pressed="${s.theme === k}">${n}</button>`).join('')}</div>
-      <p class="small mt">Accent</p><div class="chips">${[['rasp','Raspberry','#A3154A'],['wine','Wine','#77123D'],['lilac','Lilac','#5B41B0']].map(([k, n, c]) => `<button data-a="accent" data-v="${k}" data-k="ac-${k}" aria-pressed="${(s.accent || 'rasp') === k}"><span class="swatch" style="background:${c};border:1px solid #fff;margin-right:6px"></span>${n}</button>`).join('')}</div>
+      <p class="small mt">Accent</p><div class="chips">${[['rasp','Raspberry','#9C3D62'],['wine','Wine','#753552'],['lilac','Lilac','#5B41B0']].map(([k, n, c]) => `<button data-a="accent" data-v="${k}" data-k="ac-${k}" aria-pressed="${(s.accent || 'rasp') === k}"><span class="swatch" style="background:${c};border:1px solid #fff;margin-right:6px"></span>${n}</button>`).join('')}</div>
       <label class="row mt" style="min-height:44px"><input type="checkbox" data-c="reduce" id="set-reduce" ${s.reduce ? 'checked' : ''}> Reduce animations</label></div>
       <div class="card"><h2>What I see</h2>${MODULES.map(([k, n]) => `<label class="row" style="min-height:44px"><input type="checkbox" data-c="module" data-key="${k}" id="mod-${k}" ${s.hidden.includes(k) ? '' : 'checked'}> ${n}</label>`).join('')}
         <label class="row" style="min-height:44px"><input type="checkbox" data-c="cycleOn" id="mod-cycle" ${P.get('glow').cycle.on ? 'checked' : ''}> Menstrual cycle tracking (optional)</label></div>

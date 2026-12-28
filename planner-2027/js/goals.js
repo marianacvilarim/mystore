@@ -78,7 +78,7 @@ async function squarePhoto() {
   P.cover(c.getContext('2d'), img, 0, 0, 1000, 1000);
   square = c.toDataURL('image/jpeg', .85); P.refresh();
 }
-const piece = i => square ? `background-image:url(${square});background-position:${(i % 5) * 25}% ${Math.floor(i / 5) * 25}%` : 'background:#A3154A';
+const piece = i => square ? `background-image:url(${square});background-position:${(i % 5) * 25}% ${Math.floor(i / 5) * 25}%` : 'background:#9C3D62';
 
 function bingoSide(b) {
   const got = b.cells.filter((c, i) => c.done && i !== 12).length;
@@ -115,16 +115,16 @@ A.bingoPhoto = () => P.pickFiles(false, async f => { const p = await P.addPhoto(
 A.bingoSave = async () => {
   await P.fonts(); await squarePhoto();
   const b = P.get('bingo'), c = document.createElement('canvas'); c.width = 1600; c.height = 1840;
-  const x = c.getContext('2d'); x.fillStyle = '#FBF5F0'; x.fillRect(0, 0, 1600, 1840);
-  x.fillStyle = '#4A1230'; x.textAlign = 'center'; x.font = '400 130px "Instrument Serif"'; x.fillText('My 2027 bingo', 800, 170);
+  const x = c.getContext('2d'); x.fillStyle = '#FBF7F6'; x.fillRect(0, 0, 1600, 1840);
+  x.fillStyle = '#53263F'; x.textAlign = 'center'; x.font = '400 130px "Cormorant Garamond"'; x.fillText('My 2027 bingo', 800, 170);
   const img = new Image(); img.src = square || P.artURL(2); await img.decode();
   b.cells.forEach((cell, i) => {
     const px = 50 + (i % 5) * 302, py = 260 + Math.floor(i / 5) * 302;
     x.save(); x.beginPath(); x.roundRect(px, py, 292, 292, 26); x.clip();
     if (cell.done) { x.drawImage(img, (i % 5) * 200, Math.floor(i / 5) * 200, 200, 200, px, py, 292, 292); x.fillStyle = 'rgba(47,10,31,.45)'; x.fillRect(px, py, 292, 292); }
-    else { x.fillStyle = '#F9D9E3'; x.fillRect(px, py, 292, 292); }
+    else { x.fillStyle = '#F7E4EA'; x.fillRect(px, py, 292, 292); }
     x.restore();
-    x.fillStyle = cell.done ? '#fff' : '#4A1230'; x.font = '600 32px Figtree'; x.textBaseline = 'middle';
+    x.fillStyle = cell.done ? '#fff' : '#53263F'; x.font = '500 32px Jost'; x.textBaseline = 'middle';
     const lines = P.wrap(x, cell.text, 250); lines.forEach((l, j) => x.fillText(l, px + 146, py + 146 + (j - (lines.length - 1) / 2) * 40, 270));
   });
   c.toBlob(bl => P.save_file('my-2027-bingo.png', bl), 'image/png');

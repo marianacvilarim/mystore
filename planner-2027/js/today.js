@@ -13,27 +13,27 @@ function taskRow(t, d) {
   return `<li class="item${t.done ? ' done' : ''}${P.justDone === t.id ? ' just' : ''}">${P.check(t.done, 'task', `data-id="${t.id}" data-d="${d}" data-k="t-${t.id}"`, 'Done: ' + t.text)}
     ${pic ? `<img class="mini" alt="" src="${P.photoURL(pic.src)}">` : ''}<span class="txt">${t.time ? `<b>${esc(t.time)}</b> ` : ''}<span class="strike">${esc(t.text)}</span>${g ? ` <span class="tag">${esc(g.title)}</span>` : ''}</span>
     ${t.p && !t.done ? `<button class="icbtn" data-a="focus" data-id="${t.id}" data-k="fo-${t.id}" aria-label="Focus for 25 minutes: ${esc(t.text)}"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></svg></button>` : ''}
-    <button class="icbtn" data-a="star" data-id="${t.id}" data-d="${d}" aria-pressed="${!!t.p}" aria-label="${t.p ? 'Remove from top 3' : 'Make it a top 3 priority'}" style="color:${t.p ? '#A3154A' : '#C9AEBB'}">${t.p ? '★' : '☆'}</button>
+    <button class="icbtn" data-a="star" data-id="${t.id}" data-d="${d}" aria-pressed="${!!t.p}" aria-label="${t.p ? 'Remove from top 3' : 'Make it a top 3 priority'}" style="color:${t.p ? '#9C3D62' : '#C9AEBB'}">${t.p ? '★' : '☆'}</button>
     <button class="icbtn" data-a="delTask" data-id="${t.id}" data-d="${d}" aria-label="Delete task">✕</button></li>`;
 }
 
 function glass(n) {
   const h = Math.min(1, n / 8) * 112;
   return `<svg viewBox="0 0 110 150" aria-hidden="true"><defs><clipPath id="cup"><path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z"/></clipPath></defs>
-  <g clip-path="url(#cup)"><rect x="0" y="0" width="110" height="150" fill="#F9D9E3" opacity=".55"/><g class="water" style="transform:translateY(${143 - h - (n ? 8 : -6)}px)"><path class="wave back" d="M-110 8q27-9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="#F08DB2" opacity=".6"/><path class="wave" d="M-110 10q27 9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="url(#gl)" opacity=".85"/>${n ? [[30,58,3],[62,84,2.2],[78,44,2.6]].map(([x,y,r],i) => `<circle class="bubble" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8" style="animation-delay:${i * -.9}s"/>`).join('') : ''}</g></g>
-  <path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z" fill="none" stroke="#A3154A" stroke-width="2.5"/><path d="M25 26l6 96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`;
+  <g clip-path="url(#cup)"><rect x="0" y="0" width="110" height="150" fill="#F7E4EA" opacity=".55"/><g class="water" style="transform:translateY(${143 - h - (n ? 8 : -6)}px)"><path class="wave back" d="M-110 8q27-9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="#E6AEC2" opacity=".6"/><path class="wave" d="M-110 10q27 9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="url(#gl)" opacity=".85"/>${n ? [[30,58,3],[62,84,2.2],[78,44,2.6]].map(([x,y,r],i) => `<circle class="bubble" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8" style="animation-delay:${i * -.9}s"/>`).join('') : ''}</g></g>
+  <path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z" fill="none" stroke="#9C3D62" stroke-width="2.5"/><path d="M25 26l6 96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`;
 }
 
 const sleepWord = h => !h ? 'drag to log sleep' : h >= 7 ? 'great' : h >= 6 ? 'good' : h >= 5 ? 'fair' : 'a short night';
 function arc(hours) {
   const f = clamp(hours / 12, 0, 1), a = Math.PI * (1 - f), x = 120 + 100 * Math.cos(a), y = 120 - 100 * Math.sin(a);
   return `<svg class="arc" viewBox="0 0 240 140" role="slider" tabindex="0" data-k="sleep" aria-label="Hours of sleep" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${hours}">
-  <path d="M20 120A100 100 0 0 1 220 120" fill="none" stroke="#F9D9E3" stroke-width="16" stroke-linecap="round"/>
-  ${[['#B9A5EE',5,6],['#F08DB2',6,7],['#A3154A',7,9]].map(([c,a,b]) => { const q = v => { const g = Math.PI * (1 - v / 12); return `${(120 + 84 * Math.cos(g)).toFixed(1)} ${(120 - 84 * Math.sin(g)).toFixed(1)}`; }; return `<path d="M${q(a)}A84 84 0 0 1 ${q(b)}" fill="none" stroke="${c}" stroke-width="4"/>`; }).join('')}
+  <path d="M20 120A100 100 0 0 1 220 120" fill="none" stroke="#F7E4EA" stroke-width="16" stroke-linecap="round"/>
+  ${[['#C9BEE9',5,6],['#E6AEC2',6,7],['#9C3D62',7,9]].map(([c,a,b]) => { const q = v => { const g = Math.PI * (1 - v / 12); return `${(120 + 84 * Math.cos(g)).toFixed(1)} ${(120 - 84 * Math.sin(g)).toFixed(1)}`; }; return `<path d="M${q(a)}A84 84 0 0 1 ${q(b)}" fill="none" stroke="${c}" stroke-width="4"/>`; }).join('')}
   ${Array.from({length:25}, (_, i) => { const g = Math.PI * (1 - i / 24); return `<line class="tick${i / 2 <= hours && hours ? ' lit' : ''}" x1="${(120 + 112 * Math.cos(g)).toFixed(1)}" y1="${(120 - 112 * Math.sin(g)).toFixed(1)}" x2="${(120 + 117 * Math.cos(g)).toFixed(1)}" y2="${(120 - 117 * Math.sin(g)).toFixed(1)}"/>`; }).join('')}
   <path class="fill" d="M20 120A100 100 0 0 1 ${x} ${y}" fill="none" stroke="url(#gl)" stroke-width="16" stroke-linecap="round" ${hours ? '' : 'opacity="0"'}/>
-  <circle class="knob" cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#A3154A" stroke-width="4"/>
-  <text x="120" y="112" text-anchor="middle" style="font:900 36px var(--dot);fill:#4A1230">${hours}h</text><text x="120" y="134" text-anchor="middle" style="font:600 12px var(--sans);fill:#7A4A63">${sleepWord(hours)}</text></svg>`;
+  <circle class="knob" cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#9C3D62" stroke-width="4"/>
+  <text x="120" y="112" text-anchor="middle" style="font:500 42px var(--dot);fill:#53263F">${hours}h</text><text x="120" y="134" text-anchor="middle" style="font:600 12px var(--sans);fill:#7A4A63">${sleepWord(hours)}</text></svg>`;
 }
 
 function ritual(title, key, list, rec, d) {

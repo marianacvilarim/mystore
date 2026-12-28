@@ -35,7 +35,7 @@ function countdown() {
 
 /* ---------- areas & icons ---------- */
 const AREAS = [
-  ['business','Business','#6B1B47','star'], ['money','Money','#8E3A78','heart'], ['travel','Travel','#5A46B5','moon'],
+  ['business','Business','#68384F','star'], ['money','Money','#8E3A78','heart'], ['travel','Travel','#5A46B5','moon'],
   ['wellness','Wellness','#B52B62','drop'], ['home','Home','#A8485C','book'], ['spirituality','Spirituality','#7458BD','moon'],
   ['me','Me','#C8206B','bow'], ['relationships','Relationships','#B84A78','heart']
 ].map(([id, name, color, icon]) => ({id, name, color, icon}));
@@ -56,7 +56,7 @@ const PATHS = {
   calendar:'M7 3h3v3h12V3h3v3h3v23H4V6h3Zm0 10v13h18V13Zm3 3h4v4h-4Zm8 0h4v4h-4Z',
   person:'M16 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM3 29c1-7 6-10 13-10s12 3 13 10Z'
 };
-const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 32 32" aria-hidden="true"><path d="${PATHS[n]}" fill="url(#gl)" fill-rule="evenodd"/><ellipse cx="11" cy="9.5" rx="4.2" ry="2" transform="rotate(-32 11 9.5)" fill="#fff" opacity=".6"/></svg>`;
+const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="-1 -1 34 34" aria-hidden="true"><path d="${PATHS[n]}" fill-rule="evenodd"/></svg>`;
 
 /* ---------- defaults (examples are flagged and editable) ---------- */
 const ex = o => Object.assign({example: true}, o);
@@ -199,7 +199,7 @@ P.resize = async (file, max = 1600) => {
   catch (e) { throw new Error('That file is not a photo I can open. Try JPG or PNG.'); }
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-  const x = c.getContext('2d'); x.fillStyle = '#FBF5F0'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+  const x = c.getContext('2d'); x.fillStyle = '#FBF7F6'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .86));
   return {blob, ratio: c.width / c.height};
 };
@@ -225,7 +225,7 @@ P.pickFiles = (multiple, cb, accept = 'image/*') => {
 /* ---------- abstract art made in code ---------- */
 function rng(seed) { let a = seed * 9973 + 7; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 P.rng = rng;
-const PALS = [['#4A1230','#A3154A','#F08DB2'],['#F9D9E3','#F08DB2','#B9A5EE'],['#A3154A','#F08DB2','#FBF5F0'],['#2F0A1F','#77123D','#DDBB87'],['#B9A5EE','#F9D9E3','#FBF5F0'],['#FBF5F0','#F9D9E3','#A3154A']];
+const PALS = [['#53263F','#9C3D62','#E6AEC2'],['#F7E4EA','#E6AEC2','#C9BEE9'],['#9C3D62','#E6AEC2','#FBF7F6'],['#2F0A1F','#753552','#D6C19C'],['#C9BEE9','#F7E4EA','#FBF7F6'],['#FBF7F6','#F7E4EA','#9C3D62']];
 const artCache = {};
 P.artURL = seed => {
   if (artCache[seed]) return artCache[seed];
