@@ -16,7 +16,7 @@ P.stagger = (els, frames, o = {}, step = 40) => {
 document.addEventListener('keydown', () => { P.byKey = true; }, true);
 document.addEventListener('pointerdown', () => { P.byKey = false; }, true);
 /* any tap jumps every running animation to its end state */
-P.finishAll = () => (document.getAnimations ? document.getAnimations() : []).forEach(a => { try { if (a.effect && a.effect.getComputedTiming().endTime !== Infinity) a.finish(); } catch (e) {} });
+P.finishAll = () => (document.getAnimations ? document.getAnimations() : []).forEach(a => { try { const t = a.effect && a.effect.target; if (t && !(t.closest && t.closest('#cinema')) && a.effect.getComputedTiming().endTime !== Infinity) a.finish(); } catch (e) {} });
 document.addEventListener('pointerdown', P.finishAll, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') P.finishAll(); }, true);
 /* signature moments play in full once a day, then shorter */

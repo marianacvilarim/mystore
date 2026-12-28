@@ -34,7 +34,7 @@ V.home = {
     const focus = s.sentence || (P.get('goals').list[0] || {}).title || 'Choose what matters';
     return `<div class="home"><h1>${h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}, ${esc(s.name)}.<br>Your <em>2027</em></h1>
       <div class="dial">${dial()}<div class="hub"><em>${esc(s.word)}</em><span>${focus.length > 54 ? esc(focus.slice(0, 52)) + '…' : esc(focus)}</span></div></div>
-      <button class="btn" data-a="go" data-to="today">Open today</button><p class="mt">${cd.n} ${cd.label}${s.wordExample ? ' <span class="tag ex">example word</span>' : ''}</p></div>`;
+      <button class="btn" data-a="go" data-to="today">Open today</button> <button class="btn soft" data-a="cinema">Play my 2027</button><p class="mt">${cd.n} ${cd.label}${s.wordExample ? ' <span class="tag ex">example word</span>' : ''}</p></div>`;
   },
   mount(root) {
     if (!P.homeEntering) return;

@@ -61,6 +61,8 @@ P.sections.manifest = {
   }
 };
 V.vision.tabs.push(['manifest','Manifestation']);
+const manifestPage = P.sections.manifest.render;
+P.sections.manifest.render = (...a) => `<section class="premiere"><div><h2>Play my <em>2027</em></h2><p>Your pictures, goals and words as a short film.</p></div><button class="btn" data-a="cinema">Play</button></section>` + manifestPage.apply(P.sections.manifest, a);
 
 const after = () => { P.save('manifest'); P.refresh(); };
 A.affArea = el => { affArea = el.dataset.v; P.refresh(); };

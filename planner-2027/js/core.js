@@ -61,7 +61,7 @@ const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="-1 -1 34 34" aria
 /* ---------- defaults (examples are flagged and editable) ---------- */
 const ex = o => Object.assign({example: true}, o);
 function defaults(name) {
-  if (name === 'settings') return {name:'Mari', word:'radiant', wordExample:true, sentence:'', theme:'pearl', currency:'USD', hidden:[], moneyGoal:10000, moneyGoalExample:true,
+  if (name === 'settings') return {name:'Mari', word:'radiant', wordExample:true, sentence:'', theme:'gloss', look:2, waterGoal:8, readGoal:20, currency:'USD', hidden:[], moneyGoal:10000, moneyGoalExample:true,
     spirituality:'gratitude, moon', glow:'skin, hair, style, energy, confidence, a beautiful home, organized money',
     morning:[{id:'m1',text:'Water before the phone'},{id:'m2',text:'Morning skincare and SPF'},{id:'m3',text:'Ten quiet minutes'}],
     evening:[{id:'e1',text:'Evening skincare'},{id:'e2',text:'Tidy one small corner'},{id:'e3',text:'Three good things from today'}]};
@@ -225,23 +225,36 @@ P.pickFiles = (multiple, cb, accept = 'image/*') => {
 /* ---------- abstract art made in code ---------- */
 function rng(seed) { let a = seed * 9973 + 7; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 P.rng = rng;
-const PALS = [['#53263F','#9C3D62','#E6AEC2'],['#F7E4EA','#E6AEC2','#C9BEE9'],['#9C3D62','#E6AEC2','#FBF7F6'],['#2F0A1F','#753552','#D6C19C'],['#C9BEE9','#F7E4EA','#FBF7F6'],['#FBF7F6','#F7E4EA','#9C3D62']];
+/* six soft scenes, painted in code: sunset sea, moon hills, arched window, peonies, city dusk, silk */
+const SKIES = [['#F7B7A3','#E986A8','#8B3A6B'],['#B8A4E8','#7D5BA6','#331F4D'],['#FFE1D2','#F2A9BC','#A9496F'],['#FBE4E8','#E9A9BE','#8F3458'],['#F6C6A8','#B9577F','#3A1738'],['#F8D5DE','#C06C8C','#5E2344']];
 const artCache = {};
+const PAINT = [
+  (x, r) => { orb(x, 150 + r() * 300, 390, 90, '#FFF1D6'); x.fillStyle = 'rgba(110,40,90,.62)'; x.fillRect(0, 450, 600, 300);
+    for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,${200 + r() * 40 | 0},200,${.15 + r() * .4})`; const y = 455 + r() * r() * 280, w = 20 + r() * 110; x.fillRect(300 - w / 2 + (r() - .5) * (y - 420), y, w, 3); } },
+  (x, r) => { for (let i = 0; i < 90; i++) orb(x, r() * 600, r() * 420, 1 + r() * 1.6, '#FFF', 0); orb(x, 420, 180, 62, '#FFF6E8'); ['rgba(150,110,190,.75)','rgba(104,68,142,.85)','#2C1842'].forEach((c, i) => hill(x, r, 470 + i * 85, c)); },
+  (x, r) => { x.save(); arch(x, 120, 110, 360, 520); x.clip(); const g = x.createLinearGradient(0, 110, 0, 630); g.addColorStop(0, '#A9C4EC'); g.addColorStop(.6, '#F7C3C9'); g.addColorStop(1, '#FBE3C8'); x.fillStyle = g; x.fillRect(120, 110, 360, 520); orb(x, 300, 430, 60, '#FFF4DC'); hill(x, r, 540, '#B26486'); x.restore();
+    x.strokeStyle = '#FFF4EE'; x.lineWidth = 14; arch(x, 120, 110, 360, 520); x.stroke(); x.lineWidth = 6; x.beginPath(); x.moveTo(300, 110); x.lineTo(300, 630); x.moveTo(120, 370); x.lineTo(480, 370); x.stroke(); x.fillStyle = '#FFF4EE'; x.fillRect(90, 630, 420, 24); },
+  (x, r) => { [[190,260,120],[410,400,140],[210,560,105]].forEach(([cx, cy, R], k) => { x.strokeStyle = '#4F6B4A'; x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy); x.quadraticCurveTo(cx + 40, cy + 160, 300, 760); x.stroke();
+      for (let ring = 0; ring < 4; ring++) for (let i = 0; i < 9 - ring; i++) { const a = i / (9 - ring) * 6.283 + ring * .5 + r() * .2, d = R * (.62 - ring * .15); x.fillStyle = ['#F6C3D2','#EFA0BA','#E27FA2','#FBE0E7'][(ring + k) % 4]; x.beginPath(); x.ellipse(cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (.5 - ring * .08), R * (.38 - ring * .06), a, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2; x.stroke(); }
+      orb(x, cx, cy, R * .11, '#F7D488'); }); },
+  (x, r) => { orb(x, 430, 250, 56, '#FFE9C9'); for (let k = 0; k < 2; k++) for (let bx = -20; bx < 620;) { const w = 40 + r() * 70, h = 110 + r() * (k ? 180 : 300); x.fillStyle = k ? '#2B0F28' : 'rgba(92,36,76,.75)'; x.fillRect(bx, 750 - h, w, h);
+      for (let wy = 765 - h; wy < 730; wy += 22) for (let wx = bx + 8; wx < bx + w - 10; wx += 16) if (r() > .72) { x.fillStyle = 'rgba(255,214,160,.85)'; x.fillRect(wx, wy, 6, 10); } bx += w + 4; } },
+  (x, r) => { for (let i = 0; i < 26; i++) { const y = -80 + i * 34, g = x.createLinearGradient(0, y - 60, 0, y + 90); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,${225 + r() * 30 | 0},235,${.1 + r() * .35})`); g.addColorStop(1, 'rgba(90,20,60,.18)'); x.fillStyle = g; x.beginPath(); x.moveTo(-20, y); x.bezierCurveTo(160, y - 110 + r() * 60, 400, y + 150 - r() * 60, 620, y + 30); x.lineTo(620, y + 90); x.bezierCurveTo(400, y + 220, 160, y - 40, -20, y + 70); x.fill(); } }
+];
+function orb(x, cx, cy, rad, col, glow = 3) {
+  if (glow) { const q = x.createRadialGradient(cx, cy, rad * .6, cx, cy, rad * glow); q.addColorStop(0, col + 'AA'.slice(0, col.length === 7 ? 2 : 0)); q.addColorStop(1, col.length === 7 ? col + '00' : 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(cx - rad * glow, cy - rad * glow, rad * glow * 2, rad * glow * 2); }
+  x.fillStyle = col; x.beginPath(); x.arc(cx, cy, rad, 0, 7); x.fill();
+}
+function hill(x, r, y, col) { x.fillStyle = col; x.beginPath(); x.moveTo(0, 750); x.lineTo(0, y); x.bezierCurveTo(150, y - 60 - r() * 90, 260, y + 50, 400, y - 30 - r() * 60); x.quadraticCurveTo(520, y - 60, 600, y); x.lineTo(600, 750); x.fill(); }
+function arch(x, l, t, w, h) { x.beginPath(); x.moveTo(l, t + h); x.lineTo(l, t + w / 2); x.arc(l + w / 2, t + w / 2, w / 2, Math.PI, 0); x.lineTo(l + w, t + h); x.closePath(); }
 P.artURL = seed => {
   if (artCache[seed]) return artCache[seed];
   const c = document.createElement('canvas'); c.width = 600; c.height = 750;
-  const x = c.getContext('2d'), r = rng(seed), p = PALS[seed % PALS.length];
-  const g = x.createLinearGradient(0, 0, 600 * r(), 750); g.addColorStop(0, p[0]); g.addColorStop(1, p[1]); x.fillStyle = g; x.fillRect(0, 0, 600, 750);
-  for (let i = 0; i < 5; i++) {
-    const cx = r() * 600, cy = r() * 750, rad = 120 + r() * 280, col = p[(i + 2) % 3];
-    const q = x.createRadialGradient(cx, cy, 0, cx, cy, rad); q.addColorStop(0, col); q.addColorStop(1, col + '00'); x.fillStyle = q; x.fillRect(0, 0, 600, 750);
-  }
-  const kind = seed % 3; x.lineCap = 'round';
-  if (kind === 0) for (let i = 0; i < 9; i++) { x.beginPath(); x.strokeStyle = `rgba(255,255,255,${.1 + r() * .3})`; x.lineWidth = 1 + r() * 14; const y = r() * 750; x.moveTo(-20, y); x.bezierCurveTo(150, y - 200 * r(), 420, y + 220 * r(), 620, y - 80); x.stroke(); }
-  if (kind === 1) { const cx = 180 + r() * 240, cy = 260 + r() * 200; const q = x.createRadialGradient(cx - 50, cy - 70, 10, cx, cy, 190); q.addColorStop(0, '#fff'); q.addColorStop(.25, p[2]); q.addColorStop(1, p[0]); x.fillStyle = q; x.beginPath(); x.arc(cx, cy, 170, 0, 7); x.fill(); }
-  if (kind === 2) for (let i = 0; i < 6; i++) { x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 2; x.beginPath(); x.arc(300, 900, 200 + i * 90, Math.PI, 0); x.stroke(); }
-  for (let i = 0; i < 9000; i++) { x.fillStyle = r() > .5 ? 'rgba(255,255,255,.09)' : 'rgba(0,0,0,.07)'; x.fillRect(r() * 600, r() * 750, 2, 2); }
-  return artCache[seed] = c.toDataURL('image/jpeg', .85);
+  const x = c.getContext('2d'), r = rng(seed), k = (seed - 1 + 6000) % 6, p = SKIES[(k + (seed > 6 ? 3 : 0)) % 6];
+  const g = x.createLinearGradient(0, 0, 0, 750); g.addColorStop(0, p[0]); g.addColorStop(.55, p[1]); g.addColorStop(1, p[2]); x.fillStyle = g; x.fillRect(0, 0, 600, 750);
+  PAINT[k](x, r);
+  for (let i = 0; i < 7000; i++) { x.fillStyle = r() > .5 ? 'rgba(255,255,255,.07)' : 'rgba(60,10,40,.06)'; x.fillRect(r() * 600, r() * 750, 2, 2); }
+  return artCache[seed] = c.toDataURL('image/jpeg', .86);
 };
 
 /* ---------- days, goals, tasks, events ---------- */
@@ -391,6 +404,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && to
 
 P.start = async () => {
   await P.load(() => { $('#view').innerHTML = `<div class="card mt">${P.empty('heart', 'Still reaching your planner', 'Your pages are safe. This opens as soon as the connection answers.')}</div>`; });
+  const st = P.get('settings');
+  st.waterGoal = st.waterGoal || 8; st.readGoal = st.readGoal || 20;
+  if (st.look !== 2) { st.look = 2; st.theme = 'gloss'; P.save('settings'); }
   P.homeEntering = true; P.refresh();
   if (document.fonts) document.fonts.ready.then(() => drawNav(P.route().view));
 };

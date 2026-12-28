@@ -17,8 +17,34 @@ function taskRow(t, d) {
     <button class="icbtn" data-a="delTask" data-id="${t.id}" data-d="${d}" aria-label="Delete task">✕</button></li>`;
 }
 
-function glass(n) {
-  const h = Math.min(1, n / 8) * 112;
+const weekDays = d => Array.from({length:7}, (_, i) => addDays(monday(d), i));
+function weekCard(d, s) {
+  const all = [...s.morning, ...s.evening];
+  const rows = [['Water', r => (r.water || 0) / s.waterGoal, r => (r.water || 0) + ' glasses'], ['Sleep', r => (r.sleep || 0) / 8, r => (r.sleep || 0) + ' hours'],
+    ['Reading', r => (r.pages || 0) / s.readGoal, r => (r.pages || 0) + ' pages'], ['Rituals', r => all.filter(x => (r.rituals || {})[x.id]).length / (all.length || 1), r => all.filter(x => (r.rituals || {})[x.id]).length + ' of ' + all.length]];
+  return `<div class="card"><h2>This <em>week</em></h2><table class="wk"><thead><tr><td></td>${weekDays(d).map(x => `<th scope="col"${x === d ? ' aria-current="date"' : ''}>${fmt(x, {weekday:'narrow'})}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, v, say]) => `<tr><th scope="row">${name}</th>${weekDays(d).map(x => { const r = P.day(x), f = clamp(v(r), 0, 1); return `<td><i class="${f >= 1 ? 'full' : ''}" style="--f:${f}" role="img" aria-label="${fmt(x, {weekday:'long'})}: ${say(r)}"></i></td>`; }).join('')}</tr>`).join('')}</tbody></table><p class="small muted">Each dot fills as you log. Goals are yours to set.</p></div>`;
+}
+function weekStrip(d) {
+  return `<div class="strip" role="group" aria-label="This week">${weekDays(d).map(x => { const n = P.eventsOn(x).length + (P.day(x).tasks || []).filter(t => !t.done).length; return `<button data-a="go" data-to="plan-week" data-k="wd-${x}"${x === d ? ' aria-current="date"' : ''} aria-label="${fmt(x)}, ${n} open"><span>${fmt(x, {weekday:'short'})}</span><b>${parseD(x).getDate()}</b><i>${n ? n : ''}</i></button>`; }).join('')}</div>`;
+}
+function waterCard(rec, s) {
+  const n = rec.water || 0;
+  return `<div class="card center water-card"><h2>Water</h2><button class="glassbtn" data-a="water" data-n="1" data-k="water" aria-label="Add a glass of water, ${n} logged">${glass(n, s.waterGoal)}</button>
+    <p><span class="dotnum">${n}</span> of ${s.waterGoal} glasses, ${(n * .25).toFixed(2).replace(/0$/, '')} L</p>
+    <div class="row center-row"><button class="btn soft sm" data-a="water" data-n="1">+ glass</button><button class="btn soft sm" data-a="water" data-n="2">+ bottle 0.5 L</button><button class="btn soft sm" data-a="water" data-n="-1">Undo</button></div>
+    <label class="goal">Daily goal <input type="number" min="1" max="20" inputmode="numeric" data-c="waterGoal" data-k="wgoal" value="${s.waterGoal}"></label></div>`;
+}
+function sleepCard(rec) {
+  return `<div class="card"><h2>Sleep</h2>${arc(rec.sleep || 0)}<div class="times"><label>Bedtime<input type="time" data-c="sleepTime" data-v="bed" data-k="bed" value="${rec.bed || ''}"></label><label>Woke up<input type="time" data-c="sleepTime" data-v="wake" data-k="wake" value="${rec.wake || ''}"></label></div></div>`;
+}
+function readCard(rec, s) {
+  const n = rec.pages || 0;
+  return `<div class="card center"><h2>Reading</h2><div class="stepper"><button class="btn soft" data-a="pages" data-n="-1" data-k="pgm" aria-label="One page less">−</button><p><span class="dotnum">${n}</span> pages today</p><button class="btn soft" data-a="pages" data-n="5" data-k="pgp" aria-label="Five pages more">+5</button></div>
+    <div class="bar"><i data-bar="pages" data-to="${Math.round(clamp(n / s.readGoal, 0, 1) * 100)}"></i></div><label class="goal">Daily goal <input type="number" min="1" max="500" inputmode="numeric" data-c="readGoal" data-k="rgoal" value="${s.readGoal}"></label></div>`;
+}
+
+function glass(n, goal) {
+  const h = Math.min(1, n / goal) * 112;
   return `<svg viewBox="0 0 110 150" aria-hidden="true"><defs><clipPath id="cup"><path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z"/></clipPath></defs>
   <g clip-path="url(#cup)"><rect x="0" y="0" width="110" height="150" fill="#F7E4EA" opacity=".55"/><g class="water" style="transform:translateY(${143 - h - (n ? 8 : -6)}px)"><path class="wave back" d="M-110 8q27-9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="#E6AEC2" opacity=".6"/><path class="wave" d="M-110 10q27 9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="url(#gl)" opacity=".85"/>${n ? [[30,58,3],[62,84,2.2],[78,44,2.6]].map(([x,y,r],i) => `<circle class="bubble" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8" style="animation-delay:${i * -.9}s"/>`).join('') : ''}</g></g>
   <path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z" fill="none" stroke="#9C3D62" stroke-width="2.5"/><path d="M25 26l6 96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`;
@@ -57,7 +83,7 @@ V.today = {
         ${top.length < 3 ? `<form class="add" data-f="prio"><input name="text" id="prio-in" placeholder="Priority ${top.length + 1}" aria-label="New priority" required maxlength="200"><select name="goalId" aria-label="Goal it belongs to"><option value="">No goal</option>${P.get('goals').list.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}</div>
       ${h >= 17 ? `<section class="closing"><div><h2>Close the <em>day?</em></h2><p class="small">${left ? left + ' left to place, then pick tomorrow\'s three.' : 'Pick something lovely for tomorrow.'}</p></div><button class="btn soft" data-a="closeDay">Close the day</button></section>` : ''}
       <figure class="vphoto"><img alt="Today's picture from your vision board" src="${P.photoURL(photo.src)}">${pg ? `<button class="btn soft sm" data-a="openGoal" data-id="${pg.id}">${esc(pg.title)}</button>` : ''}</figure>`,
-      () => `<div class="card"><h2>Schedule and <em>to-do</em></h2>
+      () => `${weekStrip(d)}<div class="card"><h2>Schedule and <em>to-do</em></h2>
         ${ev.length ? `<ul class="list">${ev.map(e => `<li class="item"><span class="swatch" style="background:${area(e.area).color};margin:0 16px"></span><span class="txt"><b>${e.time || 'All day'}</b> ${esc(e.title)}</span></li>`).join('')}</ul>` : ''}
         <ul class="list">${rest.map(t => taskRow(t, d)).join('')}</ul>
         ${!rest.length && !ev.length ? P.empty('star', 'An open day', 'Add one thing you want to move forward.') : ''}
@@ -66,9 +92,7 @@ V.today = {
         <form class="add" data-f="dump"><input name="text" id="dump-in" placeholder="Jot it down, sort it later" aria-label="Quick thought" required maxlength="300"><button class="btn sm">Keep</button></form>
         <ul class="list">${inbox.map(n => `<li class="item" style="flex-wrap:wrap"><span class="txt" style="flex:1 1 180px">${esc(n.text)}${n.note ? ' <span class="tag">note</span>' : ''}</span>
           <button class="btn soft sm" data-a="toTask" data-id="${n.id}">Task</button><button class="btn soft sm" data-a="toGoal" data-id="${n.id}">Goal</button>${n.note ? '' : `<button class="btn soft sm" data-a="toNote" data-id="${n.id}">Note</button>`}<button class="icbtn" data-a="delNote" data-id="${n.id}" aria-label="Delete">✕</button></li>`).join('')}</ul></div>`,
-      () => `<div class="card center"><h2>Water</h2><button class="glassbtn" data-a="water" data-n="1" data-k="water" aria-label="Add a glass of water, ${rec.water || 0} logged">${glass(rec.water || 0)}</button>
-        <p><span class="dotnum">${rec.water || 0}</span> of 8 glasses</p><button class="btn soft sm" data-a="water" data-n="-1">Take one back</button></div>
-      <div class="card"><h2>Sleep</h2>${arc(rec.sleep || 0)}</div>
+      () => `${weekCard(d, s)}${waterCard(rec, s)}${sleepCard(rec)}${readCard(rec, s)}
       <div class="card"><h2>Mood</h2><div class="chips">${MOODS.map((m, i) => `<button data-a="mood" data-v="${i + 1}" data-k="mood${i}" aria-pressed="${rec.mood === i + 1}">${m}</button>`).join('')}</div>
         <h2 class="mt">Energy</h2><div class="chips">${ENERGY.map((m, i) => `<button data-a="energy" data-v="${i + 1}" data-k="en${i}" aria-pressed="${rec.energy === i + 1}">${m}</button>`).join('')}</div></div>
       ${ritual('Morning <em>ritual</em>', 'morning', s.morning, rec, d)}${ritual('Evening <em>ritual</em>', 'evening', s.evening, rec, d)}`
@@ -118,7 +142,24 @@ A.toTask = el => { const n = note(el); P.addTask(today(), {text:n.text, area:'me
 A.toGoal = el => { const n = note(el); P.get('goals').list.push({id:uid(), area:'me', title:n.text, why:'', deadline:'2027-12-31', steps:[]}); P.save('goals'); dropNote(n); P.toast('Now a goal in the Me folder.'); re(); };
 A.toNote = el => { note(el).note = true; P.save('plan'); re(); };
 A.delNote = el => { P.remove('plan', P.get('plan').inbox, note(el), 'Thought deleted.'); re(); };
-A.water = el => { const gl = el.closest('.card').getBoundingClientRect(); if (P.day(today()).water === 7 && +el.dataset.n > 0) P.confetti(gl.left + gl.width / 2, gl.top + 80, 18); P.editDay(today(), r => { r.water = clamp((r.water || 0) + +el.dataset.n, 0, 20); if (r.water === 8 && +el.dataset.n > 0) P.shimmer(); }); re(); };
+A.water = el => {
+  const gl = el.closest('.card').getBoundingClientRect(), goal = P.get('settings').waterGoal, was = P.day(today()).water || 0, n = clamp(was + +el.dataset.n, 0, 30);
+  P.editDay(today(), r => { r.water = n; });
+  if (was < goal && n >= goal) { P.confetti(gl.left + gl.width / 2, gl.top + 80, 18); P.shimmer(); }
+  re();
+};
+A.pages = el => { P.editDay(today(), r => { r.pages = clamp((r.pages || 0) + +el.dataset.n, 0, 2000); }); re(); };
+C.waterGoal = el => { P.get('settings').waterGoal = clamp(Math.round(+el.value) || 8, 1, 20); P.save('settings'); re(); };
+C.readGoal = el => { P.get('settings').readGoal = clamp(Math.round(+el.value) || 20, 1, 500); P.save('settings'); re(); };
+C.sleepTime = el => {
+  P.editDay(today(), r => {
+    r[el.dataset.v] = el.value;
+    if (!r.bed || !r.wake) return;
+    const m = t => +t.slice(0, 2) * 60 + +t.slice(3), mins = (m(r.wake) - m(r.bed) + 1440) % 1440;
+    r.sleep = clamp(Math.round(mins / 30) / 2, 0, 12);
+  });
+  re();
+};
 A.mood = el => { P.editDay(today(), r => { r.mood = +el.dataset.v; }); re(); };
 A.energy = el => { P.editDay(today(), r => { r.energy = +el.dataset.v; }); re(); };
 A.ritual = el => { P.editDay(today(), r => { const x = r.rituals || (r.rituals = {}); x[el.dataset.id] = !x[el.dataset.id]; }); re(); };
