@@ -140,7 +140,9 @@ function settingsView() {
       ${text('glow','What glow up means to me',200)}${text('spirituality','Spirituality',80)}
       <label class="field">Money goal for the year<input type="number" min="0" data-c="set" data-key="moneyGoal" id="set-mg" value="${s.moneyGoal}"></label>
       <label class="field">Currency<select data-c="set" data-key="currency" id="set-cur">${['USD','EUR','BRL','GBP','CAD','AUD','CHF','JPY','MXN','INR'].map(c => `<option${c === s.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></label></div>
-    <div class="stack"><div class="card"><h2>Theme</h2><div class="chips">${[['pearl','Pearl'],['gloss','Gloss']].map(([k, n]) => `<button data-a="theme" data-v="${k}" data-k="th-${k}" aria-pressed="${s.theme === k}">${n}</button>`).join('')}</div></div>
+    <div class="stack"><div class="card"><h2>Theme</h2><div class="chips">${[['pearl','Pearl'],['gloss','Gloss']].map(([k, n]) => `<button data-a="theme" data-v="${k}" data-k="th-${k}" aria-pressed="${s.theme === k}">${n}</button>`).join('')}</div>
+      <p class="small mt">Accent</p><div class="chips">${[['rasp','Raspberry','#A3154A'],['wine','Wine','#77123D'],['lilac','Lilac','#5B41B0']].map(([k, n, c]) => `<button data-a="accent" data-v="${k}" data-k="ac-${k}" aria-pressed="${(s.accent || 'rasp') === k}"><span class="swatch" style="background:${c};border:1px solid #fff;margin-right:6px"></span>${n}</button>`).join('')}</div>
+      <label class="row mt" style="min-height:44px"><input type="checkbox" data-c="reduce" id="set-reduce" ${s.reduce ? 'checked' : ''}> Reduce animations</label></div>
       <div class="card"><h2>What I see</h2>${MODULES.map(([k, n]) => `<label class="row" style="min-height:44px"><input type="checkbox" data-c="module" data-key="${k}" id="mod-${k}" ${s.hidden.includes(k) ? '' : 'checked'}> ${n}</label>`).join('')}
         <label class="row" style="min-height:44px"><input type="checkbox" data-c="cycleOn" id="mod-cycle" ${P.get('glow').cycle.on ? 'checked' : ''}> Menstrual cycle tracking (optional)</label></div>
       <div class="card"><h2>Backup</h2><p>One file with everything, photos included. Save one now and then.</p><div class="row mt"><button class="btn sm" data-a="export">Export backup</button><button class="btn soft sm" data-a="restore">Restore from file</button></div>
@@ -154,6 +156,8 @@ C.set = el => {
   if (k === 'name' && !s.name) s.name = 'Mari';
   P.save('settings'); P.refresh();
 };
+A.accent = el => { P.get('settings').accent = el.dataset.v; P.save('settings'); P.refresh(); };
+C.reduce = el => { P.get('settings').reduce = el.checked; P.save('settings'); P.refresh(); };
 A.theme = el => { P.get('settings').theme = el.dataset.v; P.save('settings'); P.refresh(); };
 C.module = el => { const h = P.get('settings').hidden, k = el.dataset.key; el.checked ? h.splice(h.indexOf(k), 1) : h.push(k); P.save('settings'); P.refresh(); };
 C.cycleOn = el => { P.get('glow').cycle.on = el.checked; P.save('glow'); P.refresh(); };

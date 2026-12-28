@@ -10,8 +10,8 @@ P.dailyPhoto = d => {
 
 function taskRow(t, d) {
   const g = t.goalId && P.goal(t.goalId);
-  return `<li class="item${t.done ? ' done' : ''}">${P.check(t.done, 'task', `data-id="${t.id}" data-d="${d}" data-k="t-${t.id}"`, 'Done: ' + t.text)}
-    <span class="txt">${t.time ? `<b>${esc(t.time)}</b> ` : ''}${esc(t.text)}${g ? ` <span class="tag">${esc(g.title)}</span>` : ''}</span>
+  return `<li class="item${t.done ? ' done' : ''}${P.justDone === t.id ? ' just' : ''}">${P.check(t.done, 'task', `data-id="${t.id}" data-d="${d}" data-k="t-${t.id}"`, 'Done: ' + t.text)}
+    <span class="txt">${t.time ? `<b>${esc(t.time)}</b> ` : ''}<span class="strike">${esc(t.text)}</span>${g ? ` <span class="tag">${esc(g.title)}</span>` : ''}</span>
     <button class="icbtn" data-a="star" data-id="${t.id}" data-d="${d}" aria-pressed="${!!t.p}" aria-label="${t.p ? 'Remove from top 3' : 'Make it a top 3 priority'}" style="color:${t.p ? '#A3154A' : '#C9AEBB'}">${t.p ? '★' : '☆'}</button>
     <button class="icbtn" data-a="delTask" data-id="${t.id}" data-d="${d}" aria-label="Delete task">✕</button></li>`;
 }
@@ -19,17 +19,20 @@ function taskRow(t, d) {
 function glass(n) {
   const h = Math.min(1, n / 8) * 112;
   return `<svg viewBox="0 0 110 150" aria-hidden="true"><defs><clipPath id="cup"><path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z"/></clipPath></defs>
-  <g clip-path="url(#cup)"><rect x="0" y="0" width="110" height="150" fill="#F9D9E3" opacity=".55"/><g class="water" style="transform:translateY(${143 - h - (n ? 8 : -6)}px)"><path d="M0 8q27-10 55 0t55 0v160H0Z" fill="url(#gl)" opacity=".85"/></g></g>
+  <g clip-path="url(#cup)"><rect x="0" y="0" width="110" height="150" fill="#F9D9E3" opacity=".55"/><g class="water" style="transform:translateY(${143 - h - (n ? 8 : -6)}px)"><path class="wave back" d="M-110 8q27-9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="#F08DB2" opacity=".6"/><path class="wave" d="M-110 10q27 9 55 0t55 0 55 0 55 0 55 0 55 0v160H-110Z" fill="url(#gl)" opacity=".85"/>${n ? [[30,58,3],[62,84,2.2],[78,44,2.6]].map(([x,y,r],i) => `<circle class="bubble" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8" style="animation-delay:${i * -.9}s"/>`).join('') : ''}</g></g>
   <path d="M14 12h82l-9 122a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9Z" fill="none" stroke="#A3154A" stroke-width="2.5"/><path d="M25 26l6 96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`;
 }
 
+const sleepWord = h => !h ? 'drag to log sleep' : h >= 7 ? 'great' : h >= 6 ? 'good' : h >= 5 ? 'fair' : 'a short night';
 function arc(hours) {
   const f = clamp(hours / 12, 0, 1), a = Math.PI * (1 - f), x = 120 + 100 * Math.cos(a), y = 120 - 100 * Math.sin(a);
   return `<svg class="arc" viewBox="0 0 240 140" role="slider" tabindex="0" data-k="sleep" aria-label="Hours of sleep" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${hours}">
   <path d="M20 120A100 100 0 0 1 220 120" fill="none" stroke="#F9D9E3" stroke-width="16" stroke-linecap="round"/>
+  ${[['#B9A5EE',5,6],['#F08DB2',6,7],['#A3154A',7,9]].map(([c,a,b]) => { const q = v => { const g = Math.PI * (1 - v / 12); return `${(120 + 84 * Math.cos(g)).toFixed(1)} ${(120 - 84 * Math.sin(g)).toFixed(1)}`; }; return `<path d="M${q(a)}A84 84 0 0 1 ${q(b)}" fill="none" stroke="${c}" stroke-width="4"/>`; }).join('')}
+  ${Array.from({length:25}, (_, i) => { const g = Math.PI * (1 - i / 24); return `<line class="tick${i / 2 <= hours && hours ? ' lit' : ''}" x1="${(120 + 112 * Math.cos(g)).toFixed(1)}" y1="${(120 - 112 * Math.sin(g)).toFixed(1)}" x2="${(120 + 117 * Math.cos(g)).toFixed(1)}" y2="${(120 - 117 * Math.sin(g)).toFixed(1)}"/>`; }).join('')}
   <path class="fill" d="M20 120A100 100 0 0 1 ${x} ${y}" fill="none" stroke="url(#gl)" stroke-width="16" stroke-linecap="round" ${hours ? '' : 'opacity="0"'}/>
   <circle class="knob" cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#A3154A" stroke-width="4"/>
-  <text x="120" y="112" text-anchor="middle" style="font:900 36px var(--dot);fill:#4A1230">${hours}h</text><text x="120" y="134" text-anchor="middle" style="font:600 12px var(--sans);fill:#7A4A63">drag to log sleep</text></svg>`;
+  <text x="120" y="112" text-anchor="middle" style="font:900 36px var(--dot);fill:#4A1230">${hours}h</text><text x="120" y="134" text-anchor="middle" style="font:600 12px var(--sans);fill:#7A4A63">${sleepWord(hours)}</text></svg>`;
 }
 
 function ritual(title, key, list, rec, d) {
@@ -39,6 +42,7 @@ function ritual(title, key, list, rec, d) {
   ${list.length ? '' : P.empty('bow', 'A blank ritual', 'Tap Edit to write the first gentle step.')}</div>`;
 }
 
+let lastWater = '';
 V.today = {
   title:'Today', icon:'sun',
   render() {
@@ -50,7 +54,7 @@ V.today = {
       <div class="panel"><h1>${greet}, <em>${esc(s.name)}</em></h1><p>${fmt(d, {weekday:'long', month:'long', day:'numeric', year:'numeric'})}, day ${dayOfYear(d)} of the year. ${cd.n} ${cd.label}.</p>
       <p class="aff">${esc(P.affirmation(d))}</p>${pg ? `<button class="btn soft sm mt" data-a="openGoal" data-id="${pg.id}">${esc(pg.title)}</button>` : ''}</div></section>
     <div class="grid gm"><div class="stack">
-      <div class="card"><h2>Top <em>three</em></h2><ul class="list">${top.map(t => taskRow(t, d)).join('')}</ul>
+      <div class="gloss"><h2>What matters <em>today</em></h2><ul class="list">${top.map(t => taskRow(t, d)).join('')}</ul>
         ${top.length < 3 ? `<form class="add" data-f="prio"><input name="text" id="prio-in" placeholder="Priority ${top.length + 1}" aria-label="New priority" required maxlength="200"><select name="goalId" aria-label="Goal it belongs to"><option value="">No goal</option>${P.get('goals').list.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}</div>
       <div class="card"><h2>Schedule and to-do</h2>
         ${ev.length ? `<ul class="list">${ev.map(e => `<li class="item"><span class="swatch" style="background:${area(e.area).color};margin:0 16px"></span><span class="txt"><b>${e.time || 'All day'}</b> ${esc(e.title)}</span></li>`).join('')}</ul>` : ''}
@@ -71,12 +75,15 @@ V.today = {
     </div></div>`;
   },
   mount(root) {
+    const water = $('.water', root), level = water && water.style.transform;
+    if (water && lastWater && lastWater !== level) P.anim(water, [{transform:lastWater}, {transform:level}], {duration:600});
+    lastWater = level;
     const svg = $('.arc', root); if (!svg) return;
     const d = today();
     const draw = h => { const a = Math.PI * (1 - h / 12), x = 120 + 100 * Math.cos(a), y = 120 - 100 * Math.sin(a);
       $('.knob', svg).setAttribute('cx', x); $('.knob', svg).setAttribute('cy', y);
       const f = $('.fill', svg); f.setAttribute('d', `M20 120A100 100 0 0 1 ${x} ${y}`); f.setAttribute('opacity', h ? 1 : 0);
-      $('text', svg).textContent = h + 'h'; svg.setAttribute('aria-valuenow', h); };
+      const [num, word] = $$('text', svg); num.textContent = h + 'h'; word.textContent = sleepWord(h); $$('.tick', svg).forEach((l, i) => l.classList.toggle('lit', !!h && i / 2 <= h)); svg.setAttribute('aria-valuenow', h); };
     const commit = h => P.editDay(d, r => { r.sleep = h; });
     let val = P.day(d).sleep || 0, drag = false;
     const read = e => { const b = svg.getBoundingClientRect(), k = 240 / b.width, x = (e.clientX - b.left) * k - 120, y = 120 - (e.clientY - b.top) * k;
@@ -90,7 +97,7 @@ V.today = {
 
 const re = () => P.refresh();
 const findTask = el => (P.day(el.dataset.d).tasks || []).find(t => t.id === el.dataset.id);
-A.task = el => { P.toggleTask(el.dataset.d, el.dataset.id); re(); };
+A.task = el => { P.toggleTask(el.dataset.d, el.dataset.id); re(); P.justDone = null; };
 A.star = el => { const t = findTask(el), d = el.dataset.d; if (!t.p && P.day(d).tasks.filter(x => x.p).length >= 3) return P.toast('Three is the magic number. Unstar one first.'); P.editDay(d, () => { t.p = !t.p; }); re(); };
 A.delTask = el => { const d = el.dataset.d; P.remove('days-' + d.slice(0, 7), P.day(d).tasks, findTask(el), 'Task deleted.'); re(); };
 F.prio = (f, v) => { const g = P.goal(v.goalId); P.addTask(today(), {text:v.text.trim(), p:true, goalId:v.goalId || null, area:g ? g.area : 'me'}); re(); };
@@ -102,7 +109,7 @@ A.toTask = el => { const n = note(el); P.addTask(today(), {text:n.text, area:'me
 A.toGoal = el => { const n = note(el); P.get('goals').list.push({id:uid(), area:'me', title:n.text, why:'', deadline:'2027-12-31', steps:[]}); P.save('goals'); dropNote(n); P.toast('Now a goal in the Me folder.'); re(); };
 A.toNote = el => { note(el).note = true; P.save('plan'); re(); };
 A.delNote = el => { P.remove('plan', P.get('plan').inbox, note(el), 'Thought deleted.'); re(); };
-A.water = el => { P.editDay(today(), r => { r.water = clamp((r.water || 0) + +el.dataset.n, 0, 20); if (r.water === 8 && +el.dataset.n > 0) P.shimmer(); }); re(); };
+A.water = el => { const gl = el.closest('.card').getBoundingClientRect(); if (P.day(today()).water === 7 && +el.dataset.n > 0) P.confetti(gl.left + gl.width / 2, gl.top + 80, 18); P.editDay(today(), r => { r.water = clamp((r.water || 0) + +el.dataset.n, 0, 20); if (r.water === 8 && +el.dataset.n > 0) P.shimmer(); }); re(); };
 A.mood = el => { P.editDay(today(), r => { r.mood = +el.dataset.v; }); re(); };
 A.energy = el => { P.editDay(today(), r => { r.energy = +el.dataset.v; }); re(); };
 A.ritual = el => { P.editDay(today(), r => { const x = r.rituals || (r.rituals = {}); x[el.dataset.id] = !x[el.dataset.id]; }); re(); };

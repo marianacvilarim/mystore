@@ -102,12 +102,12 @@ P.sections.letters = {
     <div class="grid gm"><div class="card"><form data-f="letter"><label class="field" style="margin:0">Title<input name="title" id="lt" data-draft="lt" required maxlength="80" placeholder="For December me"></label>
       <label class="field">Letter<textarea name="body" id="lb" data-draft="lb" required style="min-height:180px" placeholder="Dear you…"></textarea></label>
       <label class="field">Open on<input type="date" name="openDate" id="lo" required min="${addDays(d, 1)}" value="${d < '2027-12-31' ? '2027-12-31' : addDays(d, 30)}"></label><button class="btn mt">Seal the letter</button></form></div>
-    <div class="stack">${l.map(x => { const ready = d >= x.openDate; return `<div class="envelope">${icon(ready ? 'heart' : 'bow')}<h3>${esc(x.title)}</h3><p class="small">${ready ? 'Ready to open' : 'Sealed until ' + fmt(x.openDate, {month:'long', day:'numeric', year:'numeric'}) + ', ' + diffDays(d, x.openDate) + ' days to go'}</p>
+    <div class="stack">${l.map(x => { const ready = d >= x.openDate; return `<div class="envelope${ready ? '' : ' sealed'}"><i class="wax" aria-hidden="true">${icon('heart')}</i><h3>${esc(x.title)}</h3><p class="small">${ready ? 'Ready to open' : 'Sealed until ' + fmt(x.openDate, {month:'long', day:'numeric', year:'numeric'}) + ', ' + diffDays(d, x.openDate) + ' days to go'}</p>
       <div class="row mt">${ready ? `<button class="btn sm" data-a="openLetter" data-id="${x.id}">Open it</button>` : ''}<button class="btn soft sm" data-a="delLetter" data-id="${x.id}">Delete</button></div></div>`; }).join('') || `<div class="card">${P.empty('bow', 'No letters yet', 'Tell her what you hope for.')}</div>`}</div></div>`;
   },
   mount: P.sections.manifest.mount
 };
 V.vision.tabs.push(['letters','Letters']);
 F.letter = (f, v) => { P.get('letters').list.push({id:uid(), title:v.title.trim(), body:v.body, openDate:v.openDate, created:today()}); P.save('letters'); try { localStorage.removeItem('p27d:lt'); localStorage.removeItem('p27d:lb'); } catch (e) {} P.toast('Sealed with care.'); P.refresh(); };
-A.openLetter = el => { const x = P.get('letters').list.find(l => l.id === el.dataset.id); if (today() < x.openDate) return; P.modal(() => `<h2>${esc(x.title)}</h2><p class="small muted">Written ${fmt(x.created)}</p><p class="mt" style="white-space:pre-wrap">${esc(x.body)}</p>`, 'Letter'); };
+A.openLetter = el => { const x = P.get('letters').list.find(l => l.id === el.dataset.id); if (today() < x.openDate) return; const env = el.closest('.envelope'); if (env && !P.calm()) { env.classList.add('crack'); setTimeout(() => env.classList.remove('crack'), 900); } P.modal(() => `<h2>${esc(x.title)}</h2><p class="small muted">Written ${fmt(x.created)}</p><p class="mt" style="white-space:pre-wrap">${esc(x.body)}</p>`, 'Letter'); };
 A.delLetter = el => { const l = P.get('letters').list; P.remove('letters', l, l.find(x => x.id === el.dataset.id), 'Letter deleted.'); P.refresh(); };

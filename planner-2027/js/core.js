@@ -270,9 +270,10 @@ P.setStep = (goalId, stepId, done) => {
   }
   if (done && g.steps.every(x => x.done)) { P.shimmer(); P.toast('Goal complete: ' + g.title, null, 'gold'); }
 };
+P.justDone = null;
 P.toggleTask = (d, id) => {
   const t = (P.day(d).tasks || []).find(x => x.id === id); if (!t) return;
-  const done = !t.done;
+  const done = !t.done; P.justDone = done ? id : null;
   P.editDay(d, () => { t.done = done; t.doneAt = done ? today() : null; });
   if (t.stepId) P.setStep(t.goalId, t.stepId, done);
 };
@@ -311,6 +312,7 @@ P.drawModal = label => {
   const old = $('.sheet', box), top = old ? old.scrollTop : 0, lab = label || (old && old.getAttribute('aria-label')) || 'Details';
   box.innerHTML = `<div class="veil" data-veil><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(lab)}"${old ? ' style="animation:none"' : ''}><div class="row between"><span></span><button class="icbtn" data-a="close" aria-label="Close">✕</button></div>${modalFn()}</div></div>`;
   if (old) { box.firstChild.style.animation = 'none'; $('.sheet', box).scrollTop = top; }
+  if (!old && P.anim) { P.anim(box.firstChild, [{opacity:0}, {opacity:1}], {duration:250}); P.anim($('.sheet', box), [{opacity:0, transform:'translateY(26px) scale(.96)'}, {opacity:1, transform:'none'}], {duration:420}); }
   if (modalFn.mount) modalFn.mount(box);
 };
 P.close = () => { modalFn = null; $('#modal').innerHTML = ''; if (modalReturn && modalReturn.isConnected) modalReturn.focus(); modalReturn = null; P.refresh(); };
@@ -323,12 +325,21 @@ P.save_file = async (filename, blob) => {
   } catch (e) { P.toast(e && e.code === 'declined' ? 'Download cancelled.' : 'This view cannot save files. Open the planner on claude.ai.'); }
 };
 P.empty = (ic, title, text) => `<div class="empty">${icon(ic)}<b>${title}</b><span>${text}</span></div>`;
-P.check = (on, action, data, label) => `<button class="check" data-a="${action}" ${data} aria-pressed="${!!on}" aria-label="${esc(label)}"><i></i></button>`;
+P.check = (on, action, data, label) => `<button class="check" data-a="${action}" ${data} aria-pressed="${!!on}" aria-label="${esc(label)}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5"/></svg></i></button>`;
 
 /* ---------- router ---------- */
 const ORDER = ['today','vision','plan','glow','me'];
-P.route = () => { const [v, t] = location.hash.slice(1).split('-'); const view = V[v] ? v : 'today'; const tabs = P.tabs(view); return {view, tab: tabs.some(x => x[0] === t) ? t : (tabs[0] || [''])[0]}; };
+P.route = () => { const [v, t] = location.hash.slice(1).split('-'); const view = V[v] ? v : 'home'; const tabs = P.tabs(view); return {view, tab: tabs.some(x => x[0] === t) ? t : (tabs[0] || [''])[0]}; };
 P.tabs = view => (V[view].tabs || []).filter(t => !P.get('settings').hidden.includes(t[0]) && (t[0] !== 'cycle' || P.get('glow').cycle.on));
+function drawNav(view) {
+  const nav = $('.nav');
+  if (!nav.firstChild) nav.innerHTML = `<span class="navpill" aria-hidden="true"></span><button class="brand" data-a="go" data-to="home" aria-label="Opening wheel">2027</button>` + ORDER.filter(v => V[v]).map(v => `<button data-a="go" data-to="${v}" data-k="nav-${v}">${icon(V[v].icon)}<span>${V[v].title}</span></button>`).join('');
+  $$('button[data-to]', nav).forEach(b => b.dataset.to === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const on = $('button[aria-current]:not(.brand)', nav), pill = $('.navpill', nav);
+  pill.style.opacity = on ? 1 : 0;
+  if (on) Object.assign(pill.style, {width:on.offsetWidth + 'px', height:on.offsetHeight + 'px', transform:`translate(${on.offsetLeft}px,${on.offsetTop}px)`});
+}
+window.addEventListener('resize', () => { if (P.mode !== 'loading') drawNav(P.route().view); });
 P.go = hash => { if (location.hash === '#' + hash) P.refresh(); else location.hash = hash; };
 A.go = el => P.go(el.dataset.to);
 P.refresh = remote => {
@@ -336,21 +347,23 @@ P.refresh = remote => {
   const act = document.activeElement;
   if (remote && act && /INPUT|TEXTAREA|SELECT/.test(act.tagName)) return;
   const {view, tab} = P.route(), def = V[view];
-  document.body.dataset.theme = P.get('settings').theme;
+  const st = P.get('settings');
+  document.body.dataset.theme = st.theme; document.body.dataset.accent = st.accent || 'rasp'; document.body.classList.toggle('calm', !!st.reduce);
   const key = act && (act.id || (act.dataset && act.dataset.k));
   const y = window.scrollY, tabsX = ($('.tabs') || {}).scrollLeft;
-  $('.nav').innerHTML = `<div class="brand">my 2027</div>` + ORDER.filter(v => V[v]).map(v => `<button data-a="go" data-to="${v}" data-k="nav-${v}"${v === view ? ' aria-current="page"' : ''}>${icon(V[v].icon)}<span>${V[v].title}</span></button>`).join('');
+  drawNav(view);
   const tabs = P.tabs(view);
   const notice = P.mode === 'local' ? `<p class="notice">Your planner is being kept in this browser only, so it stays on this device. Export backups from Me → Settings.</p>` : '';
   $('#view').innerHTML = notice + (tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" data-a="go" data-to="${view}-${t[0]}" data-k="tab-${t[0]}" aria-selected="${t[0] === tab}">${t[1]}</button>`).join('')}</div>` : '') + def.render(tab);
   if ($('.tabs')) $('.tabs').scrollLeft = tabsX || 0;
   window.scrollTo(0, y);
   if (def.mount) def.mount($('#view'), tab);
+  if (P.countUp) P.countUp($('#view'));
   if (modalFn) P.drawModal();
   if (key) { const el = document.getElementById(key) || $(`[data-k="${CSS.escape(key)}"]`); if (el) el.focus({preventScroll:true}); }
   if (P.afterRefresh) P.afterRefresh();
 };
-window.addEventListener('hashchange', () => { modalFn = null; $('#modal').innerHTML = ''; document.body.classList.remove('full'); window.scrollTo(0, 0); P.refresh(); const v = $('#view'); v.classList.add('enter'); setTimeout(() => v.classList.toggle('enter', false), 450); });
+window.addEventListener('hashchange', () => { modalFn = null; $('#modal').innerHTML = ''; document.body.classList.remove('full'); window.scrollTo(0, 0); P.homeEntering = true; P.refresh(); if (P.route().view !== 'home') P.enter($('#view')); });
 
 document.addEventListener('click', e => {
   if (e.target.matches('[data-veil]')) return P.close();
@@ -378,5 +391,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && to
 
 P.start = async () => {
   await P.load(() => { $('#view').innerHTML = `<div class="card mt">${P.empty('heart', 'Still reaching your planner', 'Your pages are safe. This opens as soon as the connection answers.')}</div>`; });
-  P.refresh();
+  P.homeEntering = true; P.refresh();
+  if (document.fonts) document.fonts.ready.then(() => drawNav(P.route().view));
 };

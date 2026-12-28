@@ -22,7 +22,7 @@ P.layout = (items, W, H, seed, top = 0) => {
   const inRow = i => Math.floor(i / cols) === rows - 1 ? n - cols * (rows - 1) : cols;
   pics.forEach((it, i) => {
     const cw = W / inRow(i), ch = h / rows;
-    const wpx = Math.min(Math.max(cw, ch * P.itemRatio(it)) * 1.06, W * .78);
+    const wpx = Math.min(Math.max(cw, ch * P.itemRatio(it)) * 1.06, W * .78, Math.max(W / cols, ch * P.itemRatio(it)) * 1.25);
     place(it, (i % cols + .5) * cw + (r() - .5) * cw * .14, top * H + (Math.floor(i / cols) + .5) * ch + (r() - .5) * ch * .12, wpx, Math.round((r() - .5) * 11), i + 1);
   });
   const spots = shuffle([[.22,.13],[.77,.17],[.2,.83],[.8,.85],[.55,.07],[.45,.93],[.1,.34],[.9,.66],[.88,.4],[.14,.66],[.68,.74],[.3,.27]]);
@@ -44,7 +44,7 @@ function seedItems() {
 }
 P.boardItems = () => { const b = P.get('board'); if (!b.items) b.items = seedItems(); return b.items; };
 
-let sel = null, arrange = false, history = [];
+let sel = null, arrange = false, history = [], shuffled = false;
 const remember = () => { history.push(JSON.stringify(P.boardItems())); if (history.length > 40) history.shift(); };
 const item = id => P.boardItems().find(i => i.id === id);
 const maxZ = () => Math.max(0, ...P.boardItems().map(i => i.z || 0));
@@ -77,12 +77,14 @@ P.sections.board = {
       <button class="btn soft sm" data-a="arrange" data-k="arrange" aria-pressed="${arrange}">Arrange</button><button class="btn soft sm" data-a="full">Full screen</button>${P.wallpaper ? '<button class="btn soft sm" data-a="wallpaper">Wallpaper</button>' : ''}</div>
     <div class="board">${items.map(i => `<div class="bi ${i.type}${i.id === sel ? ' sel' : ''}" data-id="${i.id}" data-k="bi-${i.id}" tabindex="0" role="button" aria-label="${esc(label(i))}">${body(i)}${i.id === sel ? '<span class="handle" aria-hidden="true">⤡</span>' : ''}</div>`).join('')}
       <div class="ccard"><h2>2027 is <em>${esc(s.word)}</em></h2>${s.wordExample ? '<span class="tag ex">example word</span>' : ''}<div class="dotnum">${cd.n}</div><div>${cd.label}</div></div>
+      ${shuffled && !it ? '<div class="redo" role="status">Rearranged <button data-a="undoBoard" data-k="redo">Undo</button></div>' : ''}
       ${it ? `<div class="selbar">${[['smaller','Smaller'],['bigger','Bigger'],['turnL','Turn left'],['turnR','Turn right'],['front','Forward'],['back','Back'],['details','Details'],['delPiece','Delete']].map(([a, t]) => `<button data-a="${a}" data-k="sel-${a}">${t}</button>`).join('')}<button data-a="deselect">Done</button></div>` : ''}</div>
     <button class="btn sm exit" data-a="full">Close</button>
     <p class="small mt" style="color:var(--on-bg)">Tap a picture to see why it is there. Drag to move it. Turn on Arrange to resize, turn and layer.</p>`;
   },
   mount(root) {
     const board = $('.board', root); paint(board);
+    if (P.homeEntering) { P.homeEntering = false; shuffled = false; openBoard(board); }
     board.addEventListener('pointerdown', e => {
       const el = e.target.closest('.bi'); if (!el) return reshowExit();
       const it = item(el.dataset.id), rect = board.getBoundingClientRect(), u = Math.sqrt(rect.width * rect.height);
@@ -137,7 +139,7 @@ A.delPiece = () => { const it = item(sel); if (it) removePiece(it); };
 A.details = () => { if (sel) openPiece(sel); };
 A.deselect = () => { sel = null; P.refresh(); };
 A.arrange = () => { arrange = !arrange; if (!arrange) sel = null; P.refresh(); };
-A.undoBoard = () => { const s = history.pop(); if (s) { P.get('board').items = JSON.parse(s); sel = null; changed(); } };
+A.undoBoard = () => { P.finishAll(); const s = history.pop(); if (s) { const from = snapshot(); P.get('board').items = JSON.parse(s); sel = null; shuffled = false; changed(); P.glide($('.board'), from); } };
 A.full = () => {
   const on = !document.body.classList.contains('full'); sel = null; P.refresh(); document.body.classList.toggle('full', on);
   try { if (on) document.documentElement.requestFullscreen().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
@@ -145,17 +147,14 @@ A.full = () => {
 };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('full')) A.full(); });
 
+const snapshot = () => Object.fromEntries(P.boardItems().map(i => [i.id, {x:i.x, y:i.y, w:i.w, r:i.r || 0, z:i.z || 0}]));
 A.rearrange = () => {
-  const board = $('.board'), items = P.boardItems(); remember(); sel = null;
+  P.finishAll(); sel = null;
+  let board = $('.board'); const from = snapshot(), items = P.boardItems(); remember();
   const pos = P.layout(items, board.clientWidth, board.clientHeight, Math.floor(Math.random() * 1e5));
-  const finish = () => { items.forEach(i => Object.assign(i, pos[i.id])); P.save('board'); paint(board); };
-  board.classList.add('anim');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-  else {
-    $$('.bi', board).forEach(el => { el.style.left = Math.random() * 140 - 20 + '%'; el.style.top = Math.random() * 140 - 20 + '%'; el.style.transform = `translate(-50%,-50%) rotate(${Math.random() * 90 - 45}deg)`; });
-    setTimeout(finish, 320);
-  }
-  setTimeout(() => P.refresh(), 950);
+  items.forEach(i => Object.assign(i, pos[i.id])); P.save('board'); shuffled = true;
+  P.refresh(); board = $('.board');
+  if (!P.calm()) P.orbit(board, from, snapshot());
 };
 
 const freeSpot = () => ({x:.2 + Math.random() * .6, y:Math.random() < .5 ? .15 + Math.random() * .18 : .68 + Math.random() * .18, r:Math.round(Math.random() * 12 - 6), z:maxZ() + 1});
@@ -191,6 +190,7 @@ function openPiece(id) {
     ${g ? `<p class="mt"><b>Next step:</b> ${next ? esc(next.text) : g.steps.length ? 'every step is done' : 'no steps yet'}</p>${next ? `<button class="btn sm mt" data-a="toDay" data-g="${g.id}" data-s="${next.id}">→ Today</button>` : ''}` : ''}
     <div class="row mt"><button class="btn soft sm" data-a="replacePhoto" data-id="${id}">Change photo</button><button class="btn soft sm" data-a="removeThis" data-id="${id}">Delete from board</button></div>`;
   }, 'About this picture');
+  P.grow(id);
 }
 C.piece = el => { const it = item(el.dataset.id); it[el.dataset.f2] = el.value; P.save('board'); if (el.tagName === 'SELECT') P.refresh(); };
 A.removeThis = el => { const it = item(el.dataset.id); P.close(); removePiece(it); };

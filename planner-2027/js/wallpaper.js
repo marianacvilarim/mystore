@@ -1,5 +1,5 @@
 'use strict';
-const FORMATS = {phone:['Phone',1290,2796], computer:['Computer',2560,1600], post:['Post',1080,1350]};
+const FORMATS = {phone:['Phone',1290,2796], computer:['Computer',2880, 1800], post:['Post',1080,1350]};
 const wp = {format:'phone', clock:true, words:true, seed:11};
 
 P.loadImage = async id => {

@@ -99,6 +99,7 @@ A.cell = el => {
   if (c.done) flipped = i;
   else P.toast('Square reopened.', () => { c.done = true; P.save('bingo'); });
   P.refresh();
+  if (c.done) { const q = $(`[data-k=sq${i}]`); if (q) { const r = q.getBoundingClientRect(); P.confetti(r.left + r.width / 2, r.top + r.height / 2, 10); } }
   if (P.bingoLines(b.cells) > before) { P.shimmer(); P.toast(b.cells.every(x => x.done) ? 'Full card. What a year.' : 'Bingo! A full line.', null, 'gold'); }
 };
 A.bingoEdit = () => { editing = !editing; P.refresh(); };
