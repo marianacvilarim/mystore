@@ -72,13 +72,13 @@ P.sections.board = {
   render() {
     const s = P.get('settings'), cd = countdown(), items = P.boardItems(), it = sel && item(sel);
     return `<div class="head"><h1>My vision <em>board</em></h1></div>
-    <div class="tools glass"><button class="btn sm" data-a="addPhotos">Add photos</button><button class="btn soft sm" data-a="addThing">Add a piece</button>
-      <button class="btn soft sm" data-a="rearrange">Rearrange for me</button><button class="btn soft sm" data-a="undoBoard"${history.length ? '' : ' hidden'}>Undo</button>
-      <button class="btn soft sm" data-a="arrange" data-k="arrange" aria-pressed="${arrange}">Arrange</button><button class="btn soft sm" data-a="full">Full screen</button>${P.wallpaper ? '<button class="btn soft sm" data-a="wallpaper">Wallpaper</button>' : ''}</div>
     <div class="board">${items.map(i => `<div class="bi ${i.type}${i.id === sel ? ' sel' : ''}" data-id="${i.id}" data-k="bi-${i.id}" tabindex="0" role="button" aria-label="${esc(label(i))}">${body(i)}${i.id === sel ? '<span class="handle" aria-hidden="true">⤡</span>' : ''}</div>`).join('')}
       <div class="ccard"><h2>2027 is <em>${esc(s.word)}</em></h2>${s.wordExample ? '<span class="tag ex">example word</span>' : ''}<div class="dotnum">${cd.n}</div><div>${cd.label}</div></div>
       ${shuffled && !it ? '<div class="redo" role="status">Rearranged <button data-a="undoBoard" data-k="redo">Undo</button></div>' : ''}
-      ${it ? `<div class="selbar">${[['smaller','Smaller'],['bigger','Bigger'],['turnL','Turn left'],['turnR','Turn right'],['front','Forward'],['back','Back'],['details','Details'],['delPiece','Delete']].map(([a, t]) => `<button data-a="${a}" data-k="sel-${a}">${t}</button>`).join('')}<button data-a="deselect">Done</button></div>` : ''}</div>
+      ${it ? `<div class="selbar">${[['smaller','Smaller'],['bigger','Bigger'],['turnL','Turn left'],['turnR','Turn right'],['front','Forward'],['back','Back'],['details','Details'],['delPiece','Delete']].map(([a, t]) => `<button data-a="${a}" data-k="sel-${a}">${t}</button>`).join('')}<button data-a="deselect">Done</button></div>` : ''}
+      ${it ? '' : `<div class="tools glass"><button class="btn sm" data-a="addPhotos">Add photos</button><button class="btn soft sm" data-a="addThing">Add a piece</button>
+      <button class="btn soft sm" data-a="rearrange">Rearrange for me</button><button class="btn soft sm" data-a="undoBoard"${history.length ? '' : ' hidden'}>Undo</button>
+      <button class="btn soft sm" data-a="arrange" data-k="arrange" aria-pressed="${arrange}">Arrange</button><button class="btn soft sm" data-a="full">Full screen</button>${P.wallpaper ? '<button class="btn soft sm" data-a="wallpaper">Wallpaper</button>' : ''}</div>`}</div>
     <button class="btn sm exit" data-a="full">Close</button>
     <p class="small mt" style="color:var(--on-bg)">Tap a picture to see why it is there. Drag to move it. Turn on Arrange to resize, turn and layer.</p>`;
   },

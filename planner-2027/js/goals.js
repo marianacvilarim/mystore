@@ -80,13 +80,20 @@ async function squarePhoto() {
 }
 const piece = i => square ? `background-image:url(${square});background-position:${(i % 5) * 25}% ${Math.floor(i / 5) * 25}%` : 'background:#A3154A';
 
+function bingoSide(b) {
+  const got = b.cells.filter((c, i) => c.done && i !== 12).length;
+  const near = LINES.map(l => l.filter(i => !b.cells[i].done)).filter(m => m.length === 1).map(m => m[0]);
+  return `<aside class="bingoside"><div class="gloss"><span class="dotnum" data-count="bingo" data-to="${got}">${got}</span><p>of 24 squares, the center is already yours</p></div>
+    <div class="card"><p class="dotnum" data-count="lines" data-to="${P.bingoLines(b.cells)}">${P.bingoLines(b.cells)}</p><p>completed lines</p>
+    <ul class="list">${[...new Set(near)].slice(0, 3).map(i => `<li class="item"><span class="txt"><b>One away:</b> ${esc(b.cells[i].text)} finishes a line</span></li>`).join('')}</ul></div></aside>`;
+}
 P.sections.bingo = {
   render() {
     const b = P.get('bingo'), done = b.cells.filter(c => c.done).length, lines = P.bingoLines(b.cells);
     return `<div class="head"><div><h1>2027 <em>bingo</em></h1><p>${done} of 25 squares, ${lines} completed ${lines === 1 ? 'line' : 'lines'}. Each square you earn reveals a piece of your photo.</p></div>
       <div class="row"><button class="btn soft sm" data-a="bingoPhoto">Choose photo</button><button class="btn soft sm" data-a="bingoEdit" data-k="be" aria-pressed="${editing}">${editing ? 'Done editing' : 'Edit squares'}</button><button class="btn sm" data-a="bingoSave">Save image</button></div></div>
       ${editing ? `<div class="card"><ul class="list">${b.cells.map((c, i) => `<li class="item"><input data-c="cell" data-i="${i}" id="cell-${i}" value="${esc(c.text)}" maxlength="50" aria-label="Square ${i + 1}"></li>`).join('')}</ul></div>`
-      : `<div class="bingo">${b.cells.map((c, i) => `<button class="sq${c.done ? ' on' : ''}${i === flipped ? ' flip' : ''}" style="${c.done ? piece(i) : ''}" data-a="cell" data-i="${i}" data-k="sq${i}" aria-pressed="${c.done}"><span>${esc(c.text)}</span></button>`).join('')}</div>`}`;
+      : `<div class="bingowrap"><div class="bingo">${b.cells.map((c, i) => `<button class="sq${c.done ? ' on' : ''}${i === flipped ? ' flip' : ''}" style="${c.done ? piece(i) : ''}" data-a="cell" data-i="${i}" data-k="sq${i}" aria-pressed="${c.done}"><span>${esc(c.text)}</span></button>`).join('')}</div>${bingoSide(b)}</div>`}`;
   },
   mount() { squarePhoto(); flipped = -1; }
 };

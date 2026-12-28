@@ -72,7 +72,8 @@ A.wallpaper = () => {
   const fn = () => `<h2>Make it a <em>wallpaper</em></h2><div class="chips mt">${Object.entries(FORMATS).map(([k, f]) => `<button data-a="wpFormat" data-v="${k}" data-k="wf-${k}" aria-pressed="${wp.format === k}">${f[0]} ${f[1]} × ${f[2]}</button>`).join('')}</div>
     <label class="row mt"><input type="checkbox" data-c="wp" data-key="clock" ${wp.clock ? 'checked' : ''}> Leave room for the clock</label>
     <label class="row mt"><input type="checkbox" data-c="wp" data-key="words" ${wp.words ? 'checked' : ''}> Keep phrases and stickers</label>
-    <canvas id="wp" class="preview" aria-label="Wallpaper preview"></canvas>
+    <div class="stage"><div class="device ${wp.format}"><canvas id="wp" aria-label="Wallpaper preview"></canvas></div></div>
+    <p class="small muted">${wp.format === 'post' ? 'Save it, then share it from your photos.' : wp.format === 'phone' ? 'Save it, open it in Photos and choose Use as Wallpaper.' : 'Save it, right click the file and choose Set as desktop picture.'}</p>
     <div class="row"><button class="btn" data-a="wpSave">Save PNG</button><button class="btn soft" data-a="wpShuffle">Another arrangement</button></div>`;
   fn.mount = preview; P.modal(fn, 'Wallpaper');
 };

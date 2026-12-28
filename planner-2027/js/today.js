@@ -9,9 +9,10 @@ P.dailyPhoto = d => {
 };
 
 function taskRow(t, d) {
-  const g = t.goalId && P.goal(t.goalId);
+  const g = t.goalId && P.goal(t.goalId), pic = t.p && g && (P.get('board').items || []).find(i => i.goalId === g.id && i.src);
   return `<li class="item${t.done ? ' done' : ''}${P.justDone === t.id ? ' just' : ''}">${P.check(t.done, 'task', `data-id="${t.id}" data-d="${d}" data-k="t-${t.id}"`, 'Done: ' + t.text)}
-    <span class="txt">${t.time ? `<b>${esc(t.time)}</b> ` : ''}<span class="strike">${esc(t.text)}</span>${g ? ` <span class="tag">${esc(g.title)}</span>` : ''}</span>
+    ${pic ? `<img class="mini" alt="" src="${P.photoURL(pic.src)}">` : ''}<span class="txt">${t.time ? `<b>${esc(t.time)}</b> ` : ''}<span class="strike">${esc(t.text)}</span>${g ? ` <span class="tag">${esc(g.title)}</span>` : ''}</span>
+    ${t.p && !t.done ? `<button class="icbtn" data-a="focus" data-id="${t.id}" data-k="fo-${t.id}" aria-label="Focus for 25 minutes: ${esc(t.text)}"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></svg></button>` : ''}
     <button class="icbtn" data-a="star" data-id="${t.id}" data-d="${d}" aria-pressed="${!!t.p}" aria-label="${t.p ? 'Remove from top 3' : 'Make it a top 3 priority'}" style="color:${t.p ? '#A3154A' : '#C9AEBB'}">${t.p ? '★' : '☆'}</button>
     <button class="icbtn" data-a="delTask" data-id="${t.id}" data-d="${d}" aria-label="Delete task">✕</button></li>`;
 }
@@ -53,6 +54,7 @@ V.today = {
     return `<section class="hero"><img alt="Today's picture from your vision board" src="${P.photoURL(photo.src)}">
       <div class="panel"><h1>${greet}, <em>${esc(s.name)}</em></h1><p>${fmt(d, {weekday:'long', month:'long', day:'numeric', year:'numeric'})}, day ${dayOfYear(d)} of the year. ${cd.n} ${cd.label}.</p>
       <p class="aff">${esc(P.affirmation(d))}</p>${pg ? `<button class="btn soft sm mt" data-a="openGoal" data-id="${pg.id}">${esc(pg.title)}</button>` : ''}</div></section>
+    ${h >= 17 ? `<section class="closing"><div><h2>Close the <em>day?</em></h2><p class="small">${tasks.filter(x => !x.done).length ? tasks.filter(x => !x.done).length + ' left to place, then pick tomorrow\'s three.' : 'Pick something lovely for tomorrow.'}</p></div><button class="btn soft" data-a="closeDay">Close the day</button></section>` : ''}
     <div class="grid gm"><div class="stack">
       <div class="gloss"><h2>What matters <em>today</em></h2><ul class="list">${top.map(t => taskRow(t, d)).join('')}</ul>
         ${top.length < 3 ? `<form class="add" data-f="prio"><input name="text" id="prio-in" placeholder="Priority ${top.length + 1}" aria-label="New priority" required maxlength="200"><select name="goalId" aria-label="Goal it belongs to"><option value="">No goal</option>${P.get('goals').list.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}</div>
