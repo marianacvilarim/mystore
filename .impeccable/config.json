@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "planner-2027/prototypes/today/index.html"
+        ],
+        "createdAt": "2026-12-28T22:29:41.495Z",
+        "reason": "Pearl #FBF5F0 is the background colour specified in the user's brief"
+      }
+    ]
+  }
+}
