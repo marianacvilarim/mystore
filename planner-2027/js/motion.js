@@ -65,5 +65,5 @@ P.confetti = (x, y, n = 12) => {
 /* what happens when a screen is entered (not on every re-render) */
 P.enter = root => {
   P.anim(root, [{opacity:0, filter:'blur(10px)'}, {opacity:1, filter:'blur(0px)'}], {duration:300, fill:'none'});
-  P.stagger($$('.head, .tools, .tabs, .hero, .card, .folder, .dcell, .tile, .envelope, .sq', root).slice(0, 40), null, {duration:420});
+  P.stagger($$('.head, .tools, .tabs, .hero, .card, .folder, .dcell, .tile, .envelope, .sq', root).slice(0, 40), null, {duration:280});
 };
