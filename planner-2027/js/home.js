@@ -1,12 +1,12 @@
 'use strict';
 /* ---- the opening wheel ---- */
 const SLICES = [
-  ['journal','Journal','book','vision-quiet', () => { const n = (P.day(today()).gratitude || []).length; return n ? n + ' today' : 'a fresh page'; }],
+  ['journal','Gratitude','book','vision-manifest', () => { const n = (P.day(today()).gratitude || []).length; return n ? n + ' today' : 'a fresh page'; }],
   ['vision','Vision','frames','vision-board', () => { const n = (P.get('board').items || []).filter(i => i.type === 'photo').length; return n ? n + ' photos' : 'add photos'; }],
   ['today','Today','sun','today', () => { const t = P.day(today()).tasks || [], left = t.filter(x => !x.done).length; return t.length ? (left ? left + ' left' : 'all done') : 'plan it'; }],
   ['habits','Habits','flame','glow-habits', () => { const s = P.get('settings'), all = [...s.morning, ...s.evening], done = P.day(today()).rituals || {}; return all.filter(r => done[r.id]).length + '/' + all.length; }],
   ['goals','Goals','star','vision-goals', () => { const g = P.get('goals').list; return g.length ? Math.round(g.reduce((n, x) => n + P.progress(x), 0) / g.length * 100) + '%' : 'dream one'; }],
-  ['todo','To-do','heart','plan-month', () => { const n = Object.entries(P.days()).filter(([d]) => d >= today()).reduce((t, [, r]) => t + (r.tasks || []).filter(x => !x.done).length, 0) + P.get('plan').inbox.length; return n ? n + ' open' : 'clear'; }]
+  ['todo','To-do','heart','plan-week', () => { const n = Object.entries(P.days()).filter(([d]) => d >= today()).reduce((t, [, r]) => t + (r.tasks || []).filter(x => !x.done).length, 0) + P.get('plan').inbox.length; return n ? n + ' open' : 'clear'; }]
 ];
 const FILLS = [['#FFF0F4','#F6D5E0','#53263F'], ['#F8DCE5','#EDBFCF','#53263F'], ['#EBCBD8','#D9A2B8','#3D1A2E'], ['#FFF8F3','#F5E3E1','#53263F'], ['#EEE9FA','#D5CBEF','#3F2A55'], ['#F5E9E0','#E5CFC2','#4A2A32']];
 

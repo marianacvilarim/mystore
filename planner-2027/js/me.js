@@ -129,7 +129,7 @@ A.restore = () => P.pickFiles(false, async f => {
 A.doRestore = async () => { P.close(); P.toast('Restoring…'); try { await P.restore(pending); P.refresh(); P.toast('Your planner is back.'); } catch (e) { P.toast(e.message || 'Restore did not finish.'); } };
 
 /* ---- settings ---- */
-const MODULES = [['bingo','Bingo'],['manifest','Manifestation'],['moon','Moon rituals'],['letters','Letters'],['care','Self-care'],['habits','Habits'],['style','Style'],['money','Money'],['work','Work'],['challenge','30-day glow up']];
+const MODULES = [['bingo','Bingo'],['manifest','Manifestation'],['moon','Moon rituals'],['letters','Letters'],['care','Self-care'],['habits','Habits'],['style','Style'],['money','Money'],['work','Work'],['challenge','30-day glow up'],['quiet','Quiet corner'],['year','Year view'],['quarters','Quarters'],['review','Reviews'],['medals','Medals']];
 function settingsView() {
   const s = P.get('settings');
   const text = (k, label, max = 80) => `<label class="field">${label}<input data-c="set" data-key="${k}" id="set-${k}" value="${esc(s[k])}" maxlength="${max}"></label>`;

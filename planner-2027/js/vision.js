@@ -1,6 +1,6 @@
 'use strict';
 P.sections = {};
-V.vision = {title:'Vision', icon:'frames', tabs:[],
+V.vision = {title:'Manifest', icon:'frames', tabs:[],
   render(tab) { const s = P.sections[tab]; return s.render(); },
   mount(root, tab) { const s = P.sections[tab]; if (s.mount) s.mount(root); }};
 

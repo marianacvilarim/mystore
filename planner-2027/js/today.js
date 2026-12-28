@@ -24,6 +24,12 @@ function weekCard(d, s) {
     ['Reading', r => (r.pages || 0) / s.readGoal, r => (r.pages || 0) + ' pages'], ['Rituals', r => all.filter(x => (r.rituals || {})[x.id]).length / (all.length || 1), r => all.filter(x => (r.rituals || {})[x.id]).length + ' of ' + all.length]];
   return `<div class="card"><h2>This <em>week</em></h2><table class="wk"><thead><tr><td></td>${weekDays(d).map(x => `<th scope="col"${x === d ? ' aria-current="date"' : ''}>${fmt(x, {weekday:'narrow'})}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, v, say]) => `<tr><th scope="row">${name}</th>${weekDays(d).map(x => { const r = P.day(x), f = clamp(v(r), 0, 1); return `<td><i class="${f >= 1 ? 'full' : ''}" style="--f:${f}" role="img" aria-label="${fmt(x, {weekday:'long'})}: ${say(r)}"></i></td>`; }).join('')}</tr>`).join('')}</tbody></table><p class="small muted">Each dot fills as you log. Goals are yours to set.</p></div>`;
 }
+function reachCard(d) {
+  const on = (P.day(d).tasks || []).map(t => t.stepId);
+  const next = P.get('goals').list.map(g => [g, P.nextStep(g)]).filter(([, s]) => s && !on.includes(s.id)).slice(0, 3);
+  if (!next.length) return '';
+  return `<div class="card reach"><h2>Become <em>her</em></h2><p class="small muted">The next step of each goal. Pick one for today.</p><ul class="list">${next.map(([g, s]) => `<li class="item"><span class="txt">${esc(s.text)}<br><span class="small muted">${esc(g.title)}</span></span><button class="btn soft sm" data-a="toDay" data-g="${g.id}" data-s="${s.id}" data-k="rc-${s.id}">Do today</button></li>`).join('')}</ul></div>`;
+}
 function weekStrip(d) {
   return `<div class="strip" role="group" aria-label="This week">${weekDays(d).map(x => { const n = P.eventsOn(x).length + (P.day(x).tasks || []).filter(t => !t.done).length; return `<button data-a="go" data-to="plan-week" data-k="wd-${x}"${x === d ? ' aria-current="date"' : ''} aria-label="${fmt(x)}, ${n} open"><span>${fmt(x, {weekday:'short'})}</span><b>${parseD(x).getDate()}</b><i>${n ? n : ''}</i></button>`; }).join('')}</div>`;
 }
@@ -64,7 +70,7 @@ function arc(hours) {
 
 function ritual(title, key, list, rec, d) {
   const done = rec.rituals || {};
-  return `<div class="card"><div class="row between"><h2>${title}</h2><button class="btn soft sm" data-a="editRitual" data-key="${key}">Edit</button></div>
+  return `<div class="ritual"><div class="row between"><h2>${title}</h2><button class="btn soft sm" data-a="editRitual" data-key="${key}">Edit</button></div>
   <ul class="list">${list.map(r => `<li class="item${done[r.id] ? ' done' : ''}">${P.check(done[r.id], 'ritual', `data-id="${r.id}" data-k="r-${r.id}"`, r.text)}<span class="txt">${esc(r.text)}</span></li>`).join('')}</ul>
   ${list.length ? '' : P.empty('bow', 'A blank ritual', 'Tap Edit to write the first gentle step.')}</div>`;
 }
@@ -82,6 +88,7 @@ V.today = {
     const panes = [
       () => `<div class="card"><h2>What matters <em>today</em></h2><ul class="list">${top.map(t => taskRow(t, d)).join('')}</ul>
         ${top.length < 3 ? `<form class="add" data-f="prio"><input name="text" id="prio-in" placeholder="Priority ${top.length + 1}" aria-label="New priority" required maxlength="200"><select name="goalId" aria-label="Goal it belongs to"><option value="">No goal</option>${P.get('goals').list.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}</div>
+      ${reachCard(d)}
       ${h >= 17 ? `<section class="closing"><div><h2>Close the <em>day?</em></h2><p class="small">${left ? left + ' left to place, then pick tomorrow\'s three.' : 'Pick something lovely for tomorrow.'}</p></div><button class="btn soft" data-a="closeDay">Close the day</button></section>` : ''}
       <figure class="vphoto"><img alt="Today's picture from your vision board" src="${P.photoURL(photo.src)}">${pg ? `<button class="btn soft sm" data-a="openGoal" data-id="${pg.id}">${esc(pg.title)}</button>` : ''}</figure>`,
       () => `${weekStrip(d)}<div class="card"><h2>Schedule and <em>to-do</em></h2>
@@ -93,12 +100,12 @@ V.today = {
         <form class="add" data-f="dump"><input name="text" id="dump-in" placeholder="Jot it down, sort it later" aria-label="Quick thought" required maxlength="300"><button class="btn sm">Keep</button></form>
         <ul class="list">${inbox.map(n => `<li class="item" style="flex-wrap:wrap"><span class="txt" style="flex:1 1 180px">${esc(n.text)}${n.note ? ' <span class="tag">note</span>' : ''}</span>
           <button class="btn soft sm" data-a="toTask" data-id="${n.id}">Task</button><button class="btn soft sm" data-a="toGoal" data-id="${n.id}">Goal</button>${n.note ? '' : `<button class="btn soft sm" data-a="toNote" data-id="${n.id}">Note</button>`}<button class="icbtn" data-a="delNote" data-id="${n.id}" aria-label="Delete">✕</button></li>`).join('')}</ul></div>`,
-      () => `${weekCard(d, s)}${waterCard(rec, s)}${sleepCard(rec)}${readCard(rec, s)}
-      <div class="card"><h2>Mood</h2><div class="chips">${MOODS.map((m, i) => `<button data-a="mood" data-v="${i + 1}" data-k="mood${i}" aria-pressed="${rec.mood === i + 1}">${m}</button>`).join('')}</div>
-        <h2 class="mt">Energy</h2><div class="chips">${ENERGY.map((m, i) => `<button data-a="energy" data-v="${i + 1}" data-k="en${i}" aria-pressed="${rec.energy === i + 1}">${m}</button>`).join('')}</div></div>
-      ${ritual('Morning <em>ritual</em>', 'morning', s.morning, rec, d)}${ritual('Evening <em>ritual</em>', 'evening', s.evening, rec, d)}`
+      () => `${waterCard(rec, s)}${sleepCard(rec)}
+      <div class="card"><h2>How are <em>you?</em></h2><div class="chips" role="group" aria-label="Mood">${MOODS.map((m, i) => `<button data-a="mood" data-v="${i + 1}" data-k="mood${i}" aria-pressed="${rec.mood === i + 1}">${m}</button>`).join('')}</div></div>
+      <div class="card">${ritual('Morning <em>ritual</em>', 'morning', s.morning, rec, d)}${ritual('Evening <em>ritual</em>', 'evening', s.evening, rec, d)}</div>
+      ${readCard(rec, s)}${weekCard(d, s)}`
     ];
-    return `<div class="tday"><header><h1>${greet}, <em>${esc(s.name)}</em></h1><p>${fmt(d, {weekday:'long', month:'long', day:'numeric', year:'numeric'})}, day ${dayOfYear(d)} of the year. ${cd.n} ${cd.label}.</p>
+    return `<div class="tday"><header><h1>${greet}, <em>${esc(s.name)}</em></h1><p>${fmt(d, {weekday:'long', month:'long', day:'numeric'})}. ${cd.n} ${cd.label}.</p>
       <p class="aff">${esc(P.affirmation(d))}</p></header>
       <div class="seg" role="group" aria-label="Parts of today"><b style="transform:translateX(${tab * 100}%)"></b>${['Focus','Day','Care'].map((n, i) => `<button data-a="todayTab" data-v="${i}" data-k="seg${i}" aria-pressed="${tab === i}">${n}</button>`).join('')}</div>
       <div class="pane">${panes[tab]()}</div></div>`;

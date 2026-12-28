@@ -25,6 +25,7 @@ const SLOTS = [['m','Morning',3],['a','Afternoon',6],['n','Night',9]];
 const smallStep = from => `<form data-f="small" class="notice mt"><label class="field" style="margin:0">What is the smallest step I'm taking today?<input name="text" id="small-${from}" required maxlength="160"></label><button class="btn sm mt">Put it on Today</button></form>`;
 F.small = (f, v) => { P.addTask(today(), {text:v.text.trim(), area:'spirituality'}); ask = null; P.toast('Your step is on Today.'); if (f.closest('#modal')) P.close(); else P.refresh(); };
 
+let moreOpen = false;
 P.sections.manifest = {
   render() {
     const m = M(), d = today(), rec = P.day(d), w = rec.m369 || {}, moons = P.moons(2027), next = moons.filter(x => x.date >= d), showMoon = !P.get('settings').hidden.includes('moon');
@@ -41,22 +42,25 @@ P.sections.manifest = {
         ${SLOTS.map(([k, name, n]) => { const have = (w[k] || []).length; return `<div class="mt"><div class="row between"><b>${name}</b><span class="small">${have} of ${n}</span></div><div class="bar"><i style="width:${have / n * 100}%"></i></div>
           ${have < n ? `<form class="add" data-f="w369"><input type="hidden" name="k" value="${k}"><input name="text" id="w-${k}" autocomplete="off" aria-label="Write your intention, ${name}" placeholder="Write it again" required maxlength="160"><button class="btn sm">Write</button></form>` : ''}</div>`; }).join('')}
         ${m.intention ? smallStep('369') : ''}</div>
+      <details class="more" data-more${moreOpen ? ' open' : ''}><summary>More rituals</summary><div class="stack">
       <div class="card"><h2>It already <em>happened</em></h2><p class="muted">Describe one day in your ideal life as if you lived it.</p>
         <form data-f="script"><textarea name="text" id="script" data-draft="script" aria-label="My script" placeholder="I wake up to soft light. In my studio…" required></textarea><button class="btn sm mt">Keep this day</button></form>
         ${ask === 'script' ? smallStep('script') : ''}
         <ul class="list">${m.scripts.map(s => `<li class="item"><details class="txt"><summary style="min-height:44px;padding-top:10px">Written ${short(s.date)}</summary><p style="white-space:pre-wrap">${esc(s.text)}</p></details><button class="icbtn" data-a="delScript" data-id="${s.id}" aria-label="Delete">✕</button></li>`).join('')}</ul></div>
+      ${showMoon ? `<div class="card"><h2>With the <em>moon</em></h2>${upcoming.map(moonBlock).join('')}${ask === 'moon' ? smallStep('moon') : ''}
+        ${past.length ? `<details class="mt"><summary style="min-height:44px">Earlier pages</summary><ul class="list">${past.map(x => `<li class="item"><span class="txt"><b>${x.full ? 'Full' : 'New'} moon ${short(x.date)}:</b> ${esc(m.moon[x.date])}</span></li>`).join('')}</ul></details>` : ''}
+        <details class="mt"><summary style="min-height:44px">All 2027 moons</summary><p class="small">${moons.map(x => (x.full ? 'Full ' : 'New ') + short(x.date)).join(', ')}</p></details></div>` : ''}
+      </div></details>
     </div><div class="stack">
       <div class="card"><h2>Gratitude <em>today</em></h2><ul class="list">${(rec.gratitude || []).map((g, i) => `<li class="item">${icon('heart')}<span class="txt">${esc(g)}</span><button class="icbtn" data-a="delGrat" data-i="${i}" aria-label="Delete">✕</button></li>`).join('')}</ul>
         <form class="add" data-f="grat"><input name="text" id="grat" placeholder="Today I am grateful for…" aria-label="Gratitude" required maxlength="200"><button class="btn sm">Add</button></form></div>
       <div class="card"><h2>Jar of <em>wins</em></h2>${m.wins.length ? `<button class="btn soft sm" data-a="pullWin">Pull one out to reread</button>` : P.empty('star', 'The jar is waiting', 'Drop in your first win, however small.')}
         <form class="add" data-f="win"><input name="text" id="win" placeholder="Something that went well" aria-label="New win" required maxlength="200"><button class="btn sm">Drop it in</button></form>
         <ul class="list">${m.wins.slice(0, 6).map(x => `<li class="item"><span class="txt">${esc(x.text)} <span class="small muted">${short(x.date)}</span></span><button class="icbtn" data-a="delWin" data-id="${x.id}" aria-label="Delete">✕</button></li>`).join('')}</ul></div>
-      ${showMoon ? `<div class="card"><h2>With the <em>moon</em></h2>${upcoming.map(moonBlock).join('')}${ask === 'moon' ? smallStep('moon') : ''}
-        ${past.length ? `<details class="mt"><summary style="min-height:44px">Earlier pages</summary><ul class="list">${past.map(x => `<li class="item"><span class="txt"><b>${x.full ? 'Full' : 'New'} moon ${short(x.date)}:</b> ${esc(m.moon[x.date])}</span></li>`).join('')}</ul></details>` : ''}
-        <details class="mt"><summary style="min-height:44px">All 2027 moons</summary><p class="small">${moons.map(x => (x.full ? 'Full ' : 'New ') + short(x.date)).join(', ')}</p></details></div>` : ''}
     </div></div>`;
   },
   mount(root) {
+    const more = $('[data-more]', root); if (more) more.ontoggle = () => { moreOpen = more.open; };
     $$('[data-draft]', root).forEach(el => { const k = 'p27d:' + el.dataset.draft; try { el.value = localStorage.getItem(k) || ''; el.oninput = () => localStorage.setItem(k, el.value); } catch (e) {} });
   }
 };
