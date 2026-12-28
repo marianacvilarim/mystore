@@ -579,3 +579,12 @@ body[data-theme=gloss] #sky::before,body[data-theme=gloss] #sky::after{opacity:.
 @media(prefers-reduced-transparency:reduce){body[data-theme=gloss] #sky{display:none}}
 .film-controls[hidden]{display:none}
 body[data-theme=gloss] :is(.ccard,.hub) .tag{background:#ECE6FB;color:#3F2D8C}
+
+/* long words wrap instead of widening the page */
+h1,h2,h3,h4,p,.empty b,.tag,.film-words h2{overflow-wrap:anywhere}
+.grid>*,.card,.sheet,.empty{min-width:0}
+.homeacts{justify-content:center;margin-top:4px}
+@media(min-width:900px){.home h1{font-size:clamp(3rem,5vw,4rem)}.home .dial{max-width:min(540px,calc(100dvh - 330px));margin-left:auto;margin-right:auto}}
+label:has(>input[type=checkbox]){min-height:44px;display:flex;align-items:center;gap:10px}
+.week .hr,.wk,.dnum,.dotnum{font-variant-numeric:lining-nums tabular-nums}
+@media(min-width:900px){.nav button.brand{display:block;position:absolute;top:18px;left:12px;right:12px;padding:0;text-align:center;font:italic 500 2.1rem/1.3 var(--serif)}}

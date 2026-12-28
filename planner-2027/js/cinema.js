@@ -92,7 +92,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.stopPropagation(); return endFilm(); }
   if (e.key === 'ArrowRight') return A.filmNext();
   if (e.key === 'Tab') {
-    const f = $$('#cinema button'), i = f.indexOf(document.activeElement);
+    const f = $$('#cinema button').filter(b => b.offsetParent), i = f.indexOf(document.activeElement);
     e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
   }
 }, true);

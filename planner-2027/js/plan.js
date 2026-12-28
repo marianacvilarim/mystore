@@ -62,7 +62,7 @@ function dayPanel(d) {
     <ul class="list">${tasks.map(t => taskRow(t, d)).join('')}</ul>
     ${!ev.length && !tasks.length ? P.empty('moon', 'Wide open', 'Give this day one lovely thing.') : ''}
     ${quick(d)}
-    ${next.length ? `<h3 class="mt">Next steps to place here</h3><ul class="list">${next.map(([g, s]) => `<li class="item"><span class="txt">${esc(s.text)} <span class="tag">${esc(g.title)}</span></span><button class="btn soft sm" data-a="place" data-g="${g.id}" data-s="${s.id}" data-d="${d}" aria-label="Add to this day: ${esc(s.text)}">Add</button></li>`).join('')}</ul>` : ''}`;
+    ${next.length ? `<h3 class="mt">Next steps to place here</h3><ul class="list">${next.map(([g, s]) => `<li class="item"><span class="txt">${esc(s.text)} <span class="tag" title="${esc(g.title)}">${esc(g.title)}</span></span><button class="btn soft sm" data-a="place" data-g="${g.id}" data-s="${s.id}" data-d="${d}" aria-label="Add to this day: ${esc(s.text)}">Add</button></li>`).join('')}</ul>` : ''}`;
 }
 A.place = el => { P.stepToDay(el.dataset.g, el.dataset.s, el.dataset.d); P.refresh(); };
 const wide = () => matchMedia('(min-width:1000px)').matches;
