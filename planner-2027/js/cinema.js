@@ -70,11 +70,11 @@ function pause(on) {
 const endFilm = () => {
   if (!film) return;
   clearTimeout(film.timer); const back = film.back; film = null;
-  $('#cinema').remove(); document.body.classList.remove('playing');
+  const box = $('#cinema'); box.getAnimations({subtree:true}).forEach(a => a.pause()); P.leave(box, [{opacity:1}, {opacity:0}], {duration:240}); document.body.classList.remove('playing');
   if (back && back.isConnected) back.focus();
 };
 A.cinema = () => {
-  endFilm();
+  endFilm(); $$('body > [inert]').forEach(x => x.remove());
   const box = document.createElement('div'); box.id = 'cinema'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Play my 2027');
   box.innerHTML = `<div class="stagefilm" data-a="filmNext" aria-live="polite"></div><div class="film-bar" aria-hidden="true"><i></i></div>
     <div class="film-controls"><button class="btn soft sm" data-a="filmPause" aria-pressed="false">Pause</button><button class="btn soft sm" data-a="filmNext">Next</button><button class="btn soft sm" data-a="filmEnd">Close</button></div>`;

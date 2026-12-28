@@ -69,7 +69,8 @@ function ritual(title, key, list, rec, d) {
   ${list.length ? '' : P.empty('bow', 'A blank ritual', 'Tap Edit to write the first gentle step.')}</div>`;
 }
 
-let lastWater = '', tab = 0, lastTab = 0;
+let lastWater = '', tab = 0, lastTab = 0, arrived = 0;
+const seen = [];
 V.today = {
   title:'Today', icon:'sun',
   render() {
@@ -111,6 +112,12 @@ V.today = {
     const water = $('.water', root), level = water && water.style.transform;
     if (water && lastWater && lastWater !== level) P.anim(water, [{transform:lastWater}, {transform:level}], {duration:600});
     lastWater = level;
+    $$('.water-card .dotnum, .stepper .dotnum', root).forEach((n, i) => {
+      if (seen[i] !== undefined && seen[i] !== n.textContent && !P.byKey) P.anim(n, [{transform:'translateY(6px)', opacity:.3}, {transform:'none', opacity:1}], {duration:200});
+      seen[i] = n.textContent;
+    });
+    if (lastTab === tab && arrived !== tab) P.stagger($$('.strip button', root), [{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}], {duration:240}, 35);
+    arrived = tab;
     const svg = $('.arc', root); if (!svg) return;
     const d = today();
     const draw = h => { const a = Math.PI * (1 - h / 12), x = 120 + 100 * Math.cos(a), y = 120 - 100 * Math.sin(a);

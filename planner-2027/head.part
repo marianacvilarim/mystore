@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>My 2027 Planner</title>
 <meta name="claude:search" content="A personal digital planner for 2027 that joins a vision board, goals, manifestation, a daily page and a self-care routine. Opens on a glossy six-slice wheel; editorial pink and wine glass design with motion, on laptop and phone. Also a life planner, habit tracker or glow up journal.">
+<meta name="theme-color" content="#852349">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap">
 <link rel="stylesheet" href="app.css">

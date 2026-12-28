@@ -305,10 +305,11 @@ P.money = n => { const c = P.get('settings').currency; try { return new Intl.Num
 P.toast = (msg, undo, cls) => {
   const t = document.createElement('div'); t.className = 'toast ' + (cls || ''); t.setAttribute('role', 'status');
   const s = document.createElement('span'); s.textContent = msg; t.append(s);
-  if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { undo(); t.remove(); P.refresh(); }; t.append(b); }
+  const gone = () => P.leave(t, [{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(16px)'}]);
+  if (undo) { const b = document.createElement('button'); b.textContent = 'Undo'; b.onclick = () => { undo(); gone(); P.refresh(); }; t.append(b); }
   else t.style.paddingRight = '18px';
   const box = $('#toasts'); box.append(t); while (box.children.length > 2) box.firstChild.remove();
-  setTimeout(() => t.remove(), undo ? 8000 : 3200);
+  setTimeout(gone, undo ? 8000 : 3200);
 };
 /* delete one item from a list, with undo */
 P.remove = (doc, list, item, label = 'Deleted.') => {
@@ -328,7 +329,13 @@ P.drawModal = label => {
   if (!old && P.anim) { P.anim(box.firstChild, [{opacity:0}, {opacity:1}], {duration:250}); P.anim($('.sheet', box), [{opacity:0, transform:'translateY(26px) scale(.96)'}, {opacity:1, transform:'none'}], {duration:420}); }
   if (modalFn.mount) modalFn.mount(box);
 };
-P.close = () => { modalFn = null; $('#modal').innerHTML = ''; if (modalReturn && modalReturn.isConnected) modalReturn.focus(); modalReturn = null; P.refresh(); };
+const closeSheet = () => {
+  const veil = $('#modal .veil'); if (!veil) return;
+  veil.removeAttribute('data-veil'); veil.classList.add('leaving'); document.body.append(veil);
+  const sheet = $('.sheet', veil); if (sheet && !P.byKey && !P.calm()) sheet.animate([{transform:'none'}, {transform:'translateY(18px) scale(.97)'}], {duration:180, easing:EASE, fill:'forwards'});
+  P.leave(veil, [{opacity:1}, {opacity:0}]);
+};
+P.close = () => { modalFn = null; closeSheet(); $('#modal').innerHTML = ''; if (modalReturn && modalReturn.isConnected) modalReturn.focus(); modalReturn = null; P.refresh(); };
 A.close = () => P.close();
 P.save_file = async (filename, blob) => {
   try {
@@ -352,6 +359,11 @@ function drawNav(view) {
   pill.style.opacity = on ? 1 : 0;
   if (on) Object.assign(pill.style, {width:on.offsetWidth + 'px', height:on.offsetHeight + 'px', transform:`translate(${on.offsetLeft}px,${on.offsetTop}px)`});
 }
+P.edges = el => {
+  const mark = () => { el.classList.toggle('more-l', el.scrollLeft > 4); el.classList.toggle('more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 4); };
+  el.addEventListener('scroll', mark, {passive:true}); mark();
+};
+window.addEventListener('resize', () => { $$('.tabs, .board .tools').forEach(P.edges); });
 window.addEventListener('resize', () => { if (P.mode !== 'loading') drawNav(P.route().view); });
 P.go = hash => { if (location.hash === '#' + hash) P.refresh(); else location.hash = hash; };
 A.go = el => P.go(el.dataset.to);
@@ -371,6 +383,9 @@ P.refresh = remote => {
   if ($('.tabs')) $('.tabs').scrollLeft = tabsX || 0;
   window.scrollTo(0, y);
   if (def.mount) def.mount($('#view'), tab);
+  const sel = $('.tabs [aria-selected=true]'), bar = $('.tabs');
+  if (sel && (sel.offsetLeft < bar.scrollLeft || sel.offsetLeft + sel.offsetWidth > bar.scrollLeft + bar.clientWidth)) bar.scrollLeft = sel.offsetLeft - 24;
+  $$('.tabs, .board .tools').forEach(P.edges);
   if (P.countUp) P.countUp($('#view'));
   if (modalFn) P.drawModal();
   if (key) { const el = document.getElementById(key) || $(`[data-k="${CSS.escape(key)}"]`); if (el) el.focus({preventScroll:true}); }

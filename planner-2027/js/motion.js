@@ -7,6 +7,15 @@ P.anim = (el, frames, o = {}) => {
   if (P.calm()) return el.animate([{opacity:0}, {opacity:getComputedStyle(el).opacity}], {duration:150, fill:'backwards'});
   return el.animate(frames, Object.assign({duration:400, easing:EASE, fill:'backwards'}, o));
 };
+/* an element on its way out: untouchable, unnamed, gone when the motion ends */
+P.leave = (el, frames, o = {}) => {
+  if (!el || !el.isConnected) return;
+  if (P.byKey || P.calm() || !el.animate) return el.remove();
+  el.inert = true; el.style.pointerEvents = 'none';
+  [el, ...el.querySelectorAll('[id],[data-k]')].forEach(x => { x.removeAttribute('id'); x.removeAttribute('data-k'); });
+  const a = el.animate(frames, Object.assign({duration:180, easing:EASE, fill:'forwards'}, o));
+  a.onfinish = a.oncancel = () => el.remove();
+};
 /* lists enter one after another, 40ms apart, never more than 600ms in all */
 P.stagger = (els, frames, o = {}, step = 40) => {
   const gap = Math.min(step, 600 / Math.max(1, els.length));
