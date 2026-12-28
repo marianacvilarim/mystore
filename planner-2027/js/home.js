@@ -1,7 +1,7 @@
 'use strict';
 /* ---- the opening wheel ---- */
 const SLICES = [
-  ['journal','Journal','book','vision-manifest', () => { const n = (P.day(today()).gratitude || []).length; return n ? n + ' today' : 'a fresh page'; }],
+  ['journal','Journal','book','vision-quiet', () => { const n = (P.day(today()).gratitude || []).length; return n ? n + ' today' : 'a fresh page'; }],
   ['vision','Vision','frames','vision-board', () => { const n = (P.get('board').items || []).filter(i => i.type === 'photo').length; return n ? n + ' photos' : 'add photos'; }],
   ['today','Today','sun','today', () => { const t = P.day(today()).tasks || [], left = t.filter(x => !x.done).length; return t.length ? (left ? left + ' left' : 'all done') : 'plan it'; }],
   ['habits','Habits','flame','glow-habits', () => { const s = P.get('settings'), all = [...s.morning, ...s.evening], done = P.day(today()).rituals || {}; return all.filter(r => done[r.id]).length + '/' + all.length; }],

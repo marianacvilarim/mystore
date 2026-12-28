@@ -79,7 +79,13 @@ const close0 = P.close;
 P.close = () => {
   const img = $('#modal .sheet img[data-piece]'), home = img && $(`.board [data-id="${img.dataset.piece}"] img`);
   const a = home && !P.calm() && img.getBoundingClientRect(), src = img && img.src;
+  const veil = $('#modal .veil'), ghost = veil && !P.calm() && veil.cloneNode(true);
   close0();
+  if (ghost) {
+    $$('*', ghost).forEach(n => { n.removeAttribute('id'); n.removeAttribute('data-k'); n.className && n.classList && n.classList.remove('breath'); });
+    ghost.style.pointerEvents = 'none'; ghost.setAttribute('aria-hidden', 'true'); document.body.append(ghost);
+    ghost.animate([{opacity:1}, {opacity:0}], {duration:160, easing:EASE}).onfinish = () => ghost.remove();
+  }
   if (!a) return;
   const to = $(`.board [data-id="${img.dataset.piece}"] img`); if (!to) return;
   const b = to.getBoundingClientRect(); to.style.opacity = 0;

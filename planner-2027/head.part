@@ -13,6 +13,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFC1D8"/><stop offset=".45" stop-color="#F06A9C"/><stop offset="1" stop-color="#A3154A"/></linearGradient></defs></svg>
 <nav class="nav glass" aria-label="Main"></nav>
 <main id="app"><div id="view"><div class="card">Opening your planner…</div></div></main>
+<button class="tell" data-a="tell" aria-label="Tell me your day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Tell me your day</span></button>
 <div id="modal"></div>
 <div id="toasts" aria-live="polite"></div>
 <div id="saved" role="status">Saved</div>
