@@ -75,6 +75,8 @@ function ritual(title, key, list, rec, d) {
   ${list.length ? '' : P.empty('bow', 'A blank ritual', 'Tap Edit to write the first gentle step.')}</div>`;
 }
 
+const wideDay = matchMedia('(min-width:900px)');
+wideDay.addEventListener('change', () => { if (P.route().view === 'today') P.refresh(); });
 let lastWater = '', tab = 0, lastTab = 0, arrived = 0;
 const seen = [];
 V.today = {
@@ -104,10 +106,10 @@ V.today = {
       <div class="card">${ritual('Morning <em>ritual</em>', 'morning', s.morning, rec, d)}${ritual('Evening <em>ritual</em>', 'evening', s.evening, rec, d)}</div>
       ${readCard(rec, s)}${weekCard(d, s)}`
     ];
-    return `<div class="tday"><header><h1>${fmt(d, {weekday:'long', month:'long', day:'numeric'})}</h1><p>${cd.n} ${cd.label}</p>
+    return `<div class="tday${wideDay.matches ? ' panel-day' : ''}"><header><h1>${fmt(d, {weekday:'long', month:'long', day:'numeric'})}</h1><p>${cd.n} ${cd.label}</p>
       <p class="aff">${esc(P.affirmation(d))}</p></header>
-      <div class="seg" role="group" aria-label="Parts of today"><b style="transform:translateX(${tab * 100}%)"></b>${['Focus','Day','Care'].map((n, i) => `<button data-a="todayTab" data-v="${i}" data-k="seg${i}" aria-pressed="${tab === i}">${n}</button>`).join('')}</div>
-      <div class="pane">${panes[tab]()}</div></div>`;
+      ${wideDay.matches ? `<div class="pane bento">${panes.map(f => f()).join('')}</div></div>` : `<div class="seg" role="group" aria-label="Parts of today"><b style="transform:translateX(${tab * 100}%)"></b>${['Focus','Day','Care'].map((n, i) => `<button data-a="todayTab" data-v="${i}" data-k="seg${i}" aria-pressed="${tab === i}">${n}</button>`).join('')}</div>
+      <div class="pane">${panes[tab]()}</div></div>`}`;
   },
   mount(root) {
     if (lastTab !== tab && !P.byKey && !P.calm()) {

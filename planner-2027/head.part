@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>My 2027 Planner</title>
-<meta name="claude:search" content="A personal digital planner for 2027 that joins a vision board, goals, manifestation, a daily page and a self-care routine. Opens on your own picture and six places; frosted glass over peonies, on laptop and phone. Also a life planner, habit tracker or glow up journal.">
-<meta name="theme-color" content="#DDE4EE">
+<meta name="claude:search" content="A personal digital planner for 2027 that joins a vision board, goals, manifestation, a daily page and a self-care routine. Opens on your own picture and six places; raspberry glass with a one-screen day panel, on laptop and phone. Also a life planner, habit tracker or glow up journal.">
+<meta name="theme-color" content="#8E1A49">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Bellefair&family=Karla:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Bellefair&family=Karla:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Doto:wght@600;800&family=Caveat:wght@500;700&display=swap">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="look.css">
 </head>
-<body data-theme="pearl">
+<body data-theme="gloss">
 <div id="sky" aria-hidden="true"><svg class="s1" viewBox="0 0 600 420"><defs><linearGradient id="gs1" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFD9E8"/><stop offset=".55" stop-color="#E6AEC2"/><stop offset="1" stop-color="#B96A8B"/></linearGradient></defs><path d="M70 214C58 130 190 66 300 82S520 50 548 138 470 236 390 232 318 330 214 338 82 298 70 214Z" fill="url(#gs1)"/><path d="M128 150C210 96 298 92 372 116" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".7"/><path d="M398 128l26 14" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg><svg class="s2" viewBox="0 0 600 420"><defs><linearGradient id="gs2" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#F4EEFF"/><stop offset=".55" stop-color="#C9B8F4"/><stop offset="1" stop-color="#9C84DF"/></linearGradient></defs><path d="M96 190C120 96 236 70 328 100S500 96 530 190 468 318 366 300 250 250 182 300 80 274 96 190Z" fill="url(#gs2)"/><path d="M128 150C210 96 298 92 372 116" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".7"/><path d="M398 128l26 14" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg><svg class="s3" viewBox="0 0 600 420"><defs><linearGradient id="gs3" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFE6D6"/><stop offset=".55" stop-color="#F6B8C9"/><stop offset="1" stop-color="#D9548A"/></linearGradient></defs><path d="M60 230C90 130 210 80 320 96S556 112 540 190 420 214 356 260 210 372 134 340 46 290 60 230Z" fill="url(#gs3)"/><path d="M128 150C210 96 298 92 372 116" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".7"/><path d="M398 128l26 14" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#F6D3DF"/><stop offset=".45" stop-color="#D88AA6"/><stop offset="1" stop-color="#9C3D62"/></linearGradient></defs></svg>
 <nav class="nav glass" aria-label="Main"></nav>

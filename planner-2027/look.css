@@ -101,3 +101,47 @@ html body[data-theme] .index{padding:2px 18px;border-top:1px solid var(--glass-l
 
 /* loose lines of text get their own pane, so a petal never sits behind the words */
 html body[data-theme] #view .board~p,html body[data-theme] .board+p{background:var(--surface);border-radius:12px;padding:10px 14px;margin-top:10px;color:var(--ink)}
+
+/* ======== raspberry glass (the default): lit edges, white ink, dotted figures ======== */
+html body[data-theme=gloss]{--ink:#FFF4F8;--wine:#FFF4F8;--muted:#FFD6E4;--on-bg:#FFF4F8;--hl:#FFF4F8;--accent:#FFE3ED;--rasp:#FFE3ED;--on-accent:#7A0F3C;--line:rgba(255,230,240,.22);--tint:rgba(255,255,255,.14);--paper:rgba(255,205,222,.11);--surface:#93204F;--field:rgba(255,255,255,.12);--bg:#8E1A49;--rim:rgba(255,235,243,.5);--cast:rgba(60,0,26,.55);--glass-line:rgba(255,220,234,.24);--serif:'Outfit',system-ui,sans-serif;--sans:'Outfit',system-ui,sans-serif;--dot:'Doto','Outfit',monospace}
+html body[data-theme=gloss] #sky,html body[data-theme=gloss]:has(.tday) #sky{background:linear-gradient(118deg,#B22A63 0%,#94194B 34%,#8A1746 62%,#A82259 100%)}
+html body[data-theme=gloss] :is(h1,h2,h3){font-weight:300;letter-spacing:-.01em}
+html body[data-theme=gloss] h1{font-size:clamp(2.4rem,8vw,3.6rem)}
+html body[data-theme=gloss] .card>h2,html body[data-theme=gloss] .card>.row>h2,html body[data-theme=gloss] .ritual h2{font-size:1.35rem;font-weight:400}
+html body[data-theme=gloss] :is(.card,.premiere,.closing,.tools,.redo,.envelope,.still .panel,.nav,.cover,.index){background:linear-gradient(160deg,rgba(255,214,229,.17),rgba(255,190,212,.07) 45%,rgba(255,200,220,.11));border:1px solid var(--glass-line);border-radius:26px;box-shadow:inset 0 1px 0 var(--rim),inset 0 0 26px rgba(255,190,214,.1),0 24px 40px -30px var(--cast);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(120%)}
+html body[data-theme=gloss] :is(.premiere,.closing),html body[data-theme=gloss] .cover figcaption{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,rgba(255,255,255,.04) 1px 7px,rgba(70,0,30,.14) 11px,transparent 14px)}
+html body[data-theme=gloss] .sheet{background:linear-gradient(165deg,#A82A5E,#8A1A49)}
+html body[data-theme=gloss] :is(.btn,.tell){background:linear-gradient(180deg,#FFF6F9,#FFDCE8);color:#7A0F3C;border-color:#FFF;box-shadow:inset 0 1px 0 #fff,0 8px 16px -10px var(--cast)}
+html body[data-theme=gloss] .btn.soft,html body[data-theme=gloss] .chips button{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));color:var(--ink);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--rim)}
+html body[data-theme=gloss] .chips button[aria-pressed=true]{background:#FFF4F8;color:#7A0F3C}
+html body[data-theme=gloss] :is(.tabs button[aria-selected=true],.strip button[aria-current]){background:#FFF4F8;color:#7A0F3C;border-color:#fff}
+html body[data-theme=gloss] .strip button[aria-current] *{color:#7A0F3C}
+html body[data-theme=gloss] .seg b{background:#FFF4F8}
+html body[data-theme=gloss] .seg button[aria-pressed=true]{color:#7A0F3C}
+html body[data-theme=gloss] .nav .navpill{background:#FFF4F8}
+html body[data-theme=gloss] .nav button[aria-current=page]:not(.brand),html body[data-theme=gloss] .nav button[aria-current=page] .ic{color:#7A0F3C}
+html body[data-theme=gloss] .nav button[aria-current=page]::after{display:none}
+html body[data-theme=gloss] .gloss{background:rgba(255,255,255,.14);color:var(--ink)}
+html body[data-theme=gloss] :is(.week .hr,.cal .dow,.dcell.today .dnum){color:var(--ink)}
+/* figures in dots */
+html body :is(.dotnum){font-family:var(--dot);font-weight:600}
+html body[data-theme=gloss] .dotnum{font-size:3.2rem;line-height:1;color:var(--ink)}
+html body[data-theme=gloss] .arc text:first-of-type{fill:#FFF4F8!important;font-weight:600!important}
+html body[data-theme=gloss] .arc text:last-of-type{fill:#FFD6E4!important}
+html body[data-theme=gloss] .arc path:first-of-type{stroke:rgba(255,255,255,.18)}
+html body[data-theme=gloss] :is(.week,.cal) .dnum{font-family:var(--sans)}
+
+/* ---- the one-screen day ---- */
+html body[data-theme] .panel-day{max-width:1280px;margin:0 auto}
+html body[data-theme] .panel-day>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;text-align:left;margin-bottom:18px}
+.panel-day>header h1{flex-basis:100%}.panel-day>header p{margin:0}
+.panel-day .bento{display:block;columns:2;column-gap:14px}
+.panel-day .bento>*{break-inside:avoid;margin:0 0 14px;width:100%}
+.panel-day .bento>.strip{column-span:all}
+.panel-day .vphoto img{width:100%}
+@media(min-width:1180px){.panel-day .bento{columns:3}}
+@media(prefers-reduced-transparency:reduce){html body[data-theme=gloss] :is(.card,.premiere,.closing,.nav,.cover,.index){background:#93204F}}
+html body[data-theme=gloss] .nav{background:rgba(122,20,62,.78);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+html body[data-theme=gloss] .nav button:not([aria-current]),html body[data-theme=gloss] .nav button:not([aria-current]) .ic{color:#FFF}
+html body[data-theme=gloss] .card :is(.item .small,.icbtn,span.small){color:var(--ink)}
+html body[data-theme=gloss] .tag{background:rgba(70,0,30,.45);color:#FFF}
